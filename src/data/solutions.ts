@@ -1,16 +1,5 @@
 import type { IconType } from 'react-icons'
-import {
-  FiArchive,
-  FiBookOpen,
-  FiBox,
-  FiFileText,
-  FiHeart,
-  FiPackage,
-  FiShoppingBag,
-  FiTrendingUp,
-  FiTruck,
-  FiUsers,
-} from 'react-icons/fi'
+import { PiAnchor, PiBookOpen, PiCube, PiFileText, PiHeartbeat, PiPackage, PiShoppingBag, PiTrendUp, PiTruck, PiUsers } from 'react-icons/pi'
 
 export type SolutionSlug =
   | 'parking-management'
@@ -48,7 +37,7 @@ export type Solution = {
 export const solutions: Solution[] = [
   {
     slug: 'parking-management',
-    icon: FiTruck,
+    icon: PiTruck,
     name: 'Parking Management System',
     category: 'Operations',
     cardDescription: 'Parking operations lose money when movement, slot usage, and billing are not connected. This system brings them into one controlled workflow.',
@@ -83,22 +72,22 @@ export const solutions: Solution[] = [
       },
       {
         question: 'Is this only for large parking businesses?',
-        answer: 'No. The system can be adapted for growing parking businesses as well as larger multi-operator environments.',
+        answer: 'No. The system can be adapted for growing parking businesses as well as larger multi operator environments.',
       },
     ],
     featured: true,
   },
   {
     slug: 'inventory-management',
-    icon: FiBox,
+    icon: PiCube,
     name: 'Inventory Management Software',
     category: 'Distribution',
     cardDescription: 'Distributors need accurate stock movement, dispatch control, and warehouse visibility. This system keeps inventory decisions grounded in live records.',
-    introDescription: 'Inventory software for distributors and stock-driven businesses that need better control across inward, outward, and warehouse workflows.',
-    heroTitle: 'Inventory software built for distributors and stock-driven businesses.',
+    introDescription: 'Inventory software for distributors and stock driven businesses that need better control across inward, outward, and warehouse workflows.',
+    heroTitle: 'Inventory software built for distributors and stock driven businesses.',
     heroDescription:
       'Track stock movement, warehouse visibility, dispatch control, and inventory reporting through one structured operational system.',
-    keywordsTitle: 'Inventory software for distributors and warehouse-driven businesses',
+    keywordsTitle: 'Inventory software for distributors and warehouse driven businesses',
     keywordsDescription: 'Improve stock visibility, dispatch planning, and reporting without relying on scattered manual records.',
     problems: [
       'Inventory records drift out of sync when teams update stock manually.',
@@ -132,7 +121,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'logistics-shipping',
-    icon: FiPackage,
+    icon: PiPackage,
     name: 'Logistics and Shipping Software',
     category: 'Logistics',
     cardDescription: 'Logistics teams need one place to track status, workflow movement, and revenue visibility without chasing updates across channels.',
@@ -150,15 +139,15 @@ export const solutions: Solution[] = [
     approach: [
       'Centralize operational movement and status tracking in one business system.',
       'Improve management visibility across workflow stages and reporting.',
-      'Design clearer interfaces for teams handling day-to-day logistics execution.',
+      'Design clearer interfaces for teams handling daily logistics execution.',
     ],
     features: ['Shipment records', 'Status tracking', 'Revenue visibility', 'Centralized workflow management', 'Operational reporting'],
     useCases: [
       'Operations teams update shipment status in a central system instead of multiple disconnected channels.',
       'Managers review pending, active, and completed work with clearer visibility.',
-      'Leadership gets business-level reporting on performance and operational movement.',
+      'Leadership gets business level reporting on performance and operational movement.',
     ],
-    benefits: ['Clearer operational tracking with less follow-up effort', 'Improve job tracking', 'Increase management visibility', 'Support stronger operational discipline'],
+    benefits: ['Clearer operational tracking with less follow up effort', 'Improve job tracking', 'Increase management visibility', 'Support stronger operational discipline'],
     screenshots: ['Operations control dashboard', 'Shipment workflow tracker', 'Revenue and activity reports'],
     faqs: [
       {
@@ -174,14 +163,14 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'port-operations',
-    icon: FiArchive,
+    icon: PiAnchor,
     name: 'Port Operations Software',
     category: 'Operations',
-    cardDescription: 'Streamline movement, coordination, records, and operational monitoring.',
-    introDescription: 'Business software for port-related operations that need structured coordination, workflow records, and centralized oversight.',
+    cardDescription: 'Movement, coordination, records, and monitoring for port teams in one auditable system.',
+    introDescription: 'Business software for port related operations that need structured coordination, workflow records, and centralized oversight.',
     heroTitle: 'Digitize complex port operations with structured business software.',
     heroDescription:
-      'Bring movement coordination, operational records, and management visibility into a system designed for high-complexity environments.',
+      'Bring movement coordination, operational records, and management visibility into a system designed for high complexity environments.',
     keywordsTitle: 'Port operations software for coordination and oversight',
     keywordsDescription: 'Support movement, records, reporting, and operational control through centralized software.',
     problems: [
@@ -196,7 +185,7 @@ export const solutions: Solution[] = [
     ],
     features: ['Movement coordination', 'Operational records', 'Reporting and oversight', 'Workflow monitoring', 'Centralized management'],
     useCases: [
-      'Teams coordinate movement updates through one structured system instead of manual follow-up.',
+      'Teams coordinate movement updates through one structured system instead of manual follow up.',
       'Business records are easier to review and audit across operations.',
       'Management can monitor activity status and performance from a central dashboard.',
     ],
@@ -209,13 +198,13 @@ export const solutions: Solution[] = [
       },
       {
         question: 'Is this intended only for very large operations?',
-        answer: 'No. It can support both focused operational workflows and more complex, multi-team business environments.',
+        answer: 'No. It can support both focused operational workflows and more complex, multi team business environments.',
       },
     ],
   },
   {
     slug: 'coaching-management',
-    icon: FiBookOpen,
+    icon: PiBookOpen,
     name: 'Coaching Management App',
     category: 'Education',
     cardDescription: 'Institutes run better when admissions, attendance, fees, and batch operations are managed through one structured admin system.',
@@ -233,7 +222,7 @@ export const solutions: Solution[] = [
     approach: [
       'Centralize student information and fee tracking in one place.',
       'Reduce admin load with cleaner attendance and batch workflows.',
-      'Give institute leadership better visibility into day-to-day operations.',
+      'Give institute leadership better visibility into daily operations.',
     ],
     features: ['Student management', 'Attendance tracking', 'Fee records', 'Batch management', 'Institute reporting'],
     useCases: [
@@ -257,16 +246,16 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'retail-takeaway',
-    icon: FiShoppingBag,
+    icon: PiShoppingBag,
     name: 'Restaurant and Takeaway Order Management',
     category: 'Retail',
-    cardDescription: 'Retail and takeaway businesses need day-level order control, sales visibility, and faster operational reporting from one interface.',
+    cardDescription: 'Retail and takeaway businesses need day level order control, sales visibility, and faster operational reporting from one interface.',
     introDescription: 'Software for retail and takeaway businesses that need stronger daily control over orders, sales, and operational reporting.',
     heroTitle: 'Software for takeaway and retail businesses that need faster daily control.',
     heroDescription:
-      'Manage orders, revenue, item records, and operational performance in one clean interface built for fast-moving daily business activity.',
+      'Manage orders, revenue, item records, and operational performance in one clean interface built for fast moving daily business activity.',
     keywordsTitle: 'Retail and takeaway software for order and revenue tracking',
-    keywordsDescription: 'Bring store-level activity, sales visibility, and operational reporting into one system.',
+    keywordsDescription: 'Bring store level activity, sales visibility, and operational reporting into one system.',
     problems: [
       'Order handling becomes inconsistent when teams rely on disconnected tools or manual tracking.',
       'Owners struggle to review sales and revenue clearly across the day.',
@@ -274,21 +263,21 @@ export const solutions: Solution[] = [
     ],
     approach: [
       'Centralize order and revenue visibility in one system.',
-      'Make day-to-day store workflows easier for operational teams to manage.',
+      'Make daily store workflows easier for operational teams to manage.',
       'Improve reporting for owners who want clearer performance insight.',
     ],
     features: ['Order management', 'Revenue tracking', 'Daily operations visibility', 'Item records', 'Sales reporting'],
     useCases: [
       'Store teams track orders and daily activity through one operational interface.',
-      'Owners monitor revenue and item-level performance more clearly.',
+      'Owners monitor revenue and item level performance more clearly.',
       'Daily sales reporting becomes easier to review without manual compilation.',
     ],
     benefits: ['Faster daily control over orders and revenue', 'Reduce manual reporting effort', 'Support faster daily decisions', 'Strengthen order control'],
     screenshots: ['Store performance dashboard', 'Order operations panel', 'Daily sales summary'],
     faqs: [
       {
-        question: 'Is this suitable for multi-outlet retail businesses?',
-        answer: 'Yes. The software approach can scale from single-store operations to broader retail workflows.',
+        question: 'Is this suitable for multi outlet retail businesses?',
+        answer: 'Yes. The software approach can scale from single store operations to broader retail workflows.',
       },
       {
         question: 'Can the system match our store process?',
@@ -299,14 +288,14 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'accounting-firm',
-    icon: FiFileText,
+    icon: PiFileText,
     name: 'CA and Accounting Firm Software',
     category: 'Finance',
     cardDescription: 'Accounting and CA firms need client ledger visibility, compliance tracking, and invoice control in one workspace.',
-    introDescription: 'Software for accounting firms and CA practices that need cleaner client servicing, tax visibility, and billing follow-through.',
+    introDescription: 'Software for accounting firms and CA practices that need cleaner client servicing, tax visibility, and billing follow through.',
     heroTitle: 'Accounting firm software built for client work, compliance, and billing clarity.',
     heroDescription:
-      'Manage client ledgers, GST and tax work, invoice follow-up, filing checkpoints, and firm operations through one structured system.',
+      'Manage client ledgers, GST and tax work, invoice follow up, filing checkpoints, and firm operations through one structured system.',
     keywordsTitle: 'Accounting firm software for client servicing and compliance tracking',
     keywordsDescription: 'Built for CA and accounting teams that need better client visibility, filing control, and invoice management.',
     problems: [
@@ -316,7 +305,7 @@ export const solutions: Solution[] = [
     ],
     approach: [
       'Centralize client work, ledger history, and statutory milestone tracking in one system.',
-      'Improve visibility over invoicing, follow-up, and collection progress.',
+      'Improve visibility over invoicing, follow up, and collection progress.',
       'Give firm leadership a cleaner operating picture across active accounts.',
     ],
     features: ['Client ledgers', 'GST and tax tracking', 'Invoice management', 'Compliance checkpoints', 'Collections reporting'],
@@ -325,7 +314,7 @@ export const solutions: Solution[] = [
       'Partners can check assignment status without chasing staff manually.',
       'The firm can monitor revenue and client servicing discipline in one workspace.',
     ],
-    benefits: ['Stronger client visibility', 'Cleaner compliance follow-through', 'Better invoice and collection control', 'Less fragmented firm operations'],
+    benefits: ['Stronger client visibility', 'Cleaner compliance follow through', 'Better invoice and collection control', 'Less fragmented firm operations'],
     screenshots: ['Client ledger workspace', 'Compliance tracker', 'Invoice and collection board'],
     faqs: [
       {
@@ -341,30 +330,30 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'healthcare-management',
-    icon: FiHeart,
+    icon: PiHeartbeat,
     name: 'Hospital Management Software',
     category: 'Healthcare',
-    cardDescription: 'Hospitals and clinics need front-desk speed, patient workflow control, and billing accuracy without relying on manual coordination.',
-    introDescription: 'Healthcare software for hospitals and clinics that need better front-desk speed, patient workflow control, and billing accuracy.',
+    cardDescription: 'Hospitals and clinics need front desk speed, patient workflow control, and billing accuracy without relying on manual coordination.',
+    introDescription: 'Healthcare software for hospitals and clinics that need better front desk speed, patient workflow control, and billing accuracy.',
     heroTitle: 'Healthcare software designed to simplify everyday hospital operations.',
     heroDescription:
       'Manage patient records, OPD and IPD workflows, billing, prescriptions, and reports through a system built for daily healthcare operations.',
     keywordsTitle: 'Hospital management software for operational clarity',
     keywordsDescription: 'Support patient records, billing, front desk efficiency, and workflow visibility in one platform.',
     problems: [
-      'Front-desk and patient processes slow down when records and billing are handled manually.',
+      'Front desk and patient processes slow down when records and billing are handled manually.',
       'Billing errors increase when service flow and finance workflow are disconnected.',
       'Hospital administrators struggle to maintain a clear operational picture across departments.',
     ],
     approach: [
       'Create a structured system for patient movement and billing visibility.',
-      'Simplify daily front-desk and administrative workflows.',
+      'Simplify daily front desk and administrative workflows.',
       'Provide clearer reports and operational control for management.',
     ],
     features: ['Patient records', 'OPD and IPD workflow', 'Billing management', 'Prescription support', 'Operational reports'],
     useCases: [
-      'Front-desk teams register and manage patients with better speed and consistency.',
-      'Billing teams can track service-linked amounts more clearly.',
+      'Front desk teams register and manage patients with better speed and consistency.',
+      'Billing teams can track service linked amounts more clearly.',
       'Administrators review activity, collections, and workflow performance in one place.',
     ],
     benefits: ['Smoother patient handling and cleaner billing control', 'Reduce billing confusion', 'Strengthen patient workflow visibility', 'Support better hospital administration'],
@@ -383,7 +372,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'hrms',
-    icon: FiUsers,
+    icon: PiUsers,
     name: 'HRMS and Internal Operations Software',
     category: 'Business',
     cardDescription: 'Simplify workforce, records, approvals, and organization management.',
@@ -406,10 +395,10 @@ export const solutions: Solution[] = [
     features: ['Employee records', 'Approval workflows', 'Attendance management', 'Internal operations tracking', 'Organization reporting'],
     useCases: [
       'HR teams manage records and approvals through one structured workflow.',
-      'Managers can review attendance and team operations with less back-and-forth.',
+      'Managers can review attendance and team operations with less back and forth.',
       'Leadership gets clearer operational reporting across internal processes.',
     ],
-    benefits: ['Reduce manual HR effort', 'Improve internal workflow clarity', 'Support better employee record management', 'Create more structured day-to-day operations'],
+    benefits: ['Reduce manual HR effort', 'Improve internal workflow clarity', 'Support better employee record management', 'Create more structured daily operations'],
     screenshots: ['HRMS operations dashboard', 'Employee records and approvals view', 'Attendance and reporting workspace'],
     faqs: [
       {
@@ -424,18 +413,18 @@ export const solutions: Solution[] = [
   },
   {
     slug: 'crm-sales',
-    icon: FiTrendingUp,
+    icon: PiTrendUp,
     name: 'CRM and Sales Pipeline Software',
     category: 'Sales',
-    cardDescription: 'Sales teams need a visible pipeline, better deal discipline, and faster follow-up without scattered spreadsheets.',
-    introDescription: 'CRM software for sales teams that need pipeline visibility, lead scoring, deal progression, and follow-up control.',
+    cardDescription: 'Sales teams need a visible pipeline, better deal discipline, and faster follow up without scattered spreadsheets.',
+    introDescription: 'CRM software for sales teams that need pipeline visibility, lead scoring, deal progression, and follow up control.',
     heroTitle: 'CRM software built to keep pipeline movement and revenue focus visible every day.',
     heroDescription:
       'Track leads, deal stages, next actions, and revenue confidence in one system designed for active sales execution.',
     keywordsTitle: 'CRM software for sales pipeline visibility and deal management',
     keywordsDescription: 'Built for teams that need stronger lead management, deal tracking, and revenue visibility.',
     problems: [
-      'Leads fall through when follow-ups, deal notes, and stage updates live across disconnected tools.',
+      'Leads fall through when follow ups, deal notes, and stage updates live across disconnected tools.',
       'Managers struggle to see whether revenue targets are backed by real pipeline quality.',
       'Sales activity becomes reactive when ownership and next actions are unclear.',
     ],
@@ -444,21 +433,21 @@ export const solutions: Solution[] = [
       'Make next actions visible so teams follow through consistently.',
       'Give managers a clearer view of pipeline health and forecast confidence.',
     ],
-    features: ['Pipeline board', 'Lead scoring', 'Deal tracking', 'Next-action workflow', 'Revenue forecast reporting'],
+    features: ['Pipeline board', 'Lead scoring', 'Deal tracking', 'Next action workflow', 'Revenue forecast reporting'],
     useCases: [
       'Sales reps can move deals between stages and log the next action immediately.',
       'Managers can review forecast confidence from pipeline composition rather than guesswork.',
-      'Teams can track high-value leads and stalled deals in one place.',
+      'Teams can track high value leads and stalled deals in one place.',
     ],
-    benefits: ['Clearer deal discipline', 'Stronger follow-up consistency', 'Better forecast visibility', 'Higher team accountability'],
+    benefits: ['Clearer deal discipline', 'Stronger follow up consistency', 'Better forecast visibility', 'Higher team accountability'],
     screenshots: ['Pipeline board', 'Lead detail panel', 'Forecast dashboard'],
     faqs: [
       {
         question: 'Can this work for service businesses as well as product sales?',
-        answer: 'Yes. The pipeline and follow-up approach can be adapted to different sales models.',
+        answer: 'Yes. The pipeline and follow up approach can be adapted to different sales models.',
       },
       {
-        question: 'Does it support team-level revenue visibility?',
+        question: 'Does it support team level revenue visibility?',
         answer: 'Yes. Managers can review forecast, stage health, and ownership trends from one place.',
       },
     ],

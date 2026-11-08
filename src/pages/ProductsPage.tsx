@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import { FiArrowRight, FiArrowUpRight, FiPlay } from 'react-icons/fi'
+import { PiArrowRight, PiArrowUpRight, PiPlay } from 'react-icons/pi'
 import Button from '../components/ui/Button'
 import CtaSection from '../components/ui/CtaSection'
 import PageHero from '../components/ui/PageHero'
@@ -29,10 +29,10 @@ export default function ProductsPage() {
         actions={
           <>
             <Button href="/request-demo">
-              Request a Product Demo <FiArrowRight aria-hidden="true" />
+              Book a product demo <PiArrowRight aria-hidden="true" />
             </Button>
             <Button href="/demo" variant="secondary">
-              <FiPlay aria-hidden="true" /> Browse interactive demos
+              <PiPlay aria-hidden="true" /> Browse interactive demos
             </Button>
           </>
         }
@@ -53,8 +53,8 @@ export default function ProductsPage() {
                   type="button"
                   aria-pressed={category === item}
                   onClick={() => setCategory(item)}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors ${
-                    category === item ? 'border-transparent bg-white text-black' : 'border-[var(--color-line-strong)] text-[var(--color-muted)] hover:text-white'
+                  className={`shrink-0 rounded-lg px-3 py-2 text-sm transition-colors duration-300 ${
+                    category === item ? 'bg-white text-black' : 'bg-[var(--color-surface)] text-[var(--color-muted)] hover:text-white'
                   }`}
                 >
                   {item}
@@ -72,25 +72,24 @@ export default function ProductsPage() {
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.3 }}
-                  className="surface relative flex flex-col overflow-hidden p-7 sm:p-8"
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="surface relative flex flex-col overflow-hidden p-8 sm:p-8"
                 >
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${product.accent}, transparent)` }} />
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--color-line)]" style={{ color: product.accent }}>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-surface-2)]" style={{ color: product.accent }}>
                         <product.icon aria-hidden="true" />
                       </span>
-                      <p className="mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--color-subtle)]">{product.category}</p>
+                      <p className="mono text-xs tracking-wide text-[var(--color-subtle)]">{product.category}</p>
                     </div>
-                    {product.demoHref ? <span className="chip !text-[0.7rem]">Live demo</span> : null}
+                    {product.demoHref ? <span className="chip">Live demo</span> : null}
                   </div>
                   <h3 className="display-sm mt-6">{product.name}</h3>
-                  <p className="mt-3 leading-7 text-[var(--color-muted)]">{product.cardDescription}</p>
+                  <p className="mt-3 text-[var(--color-muted)]">{product.cardDescription}</p>
                   <p className="mt-6 text-sm text-[var(--color-subtle)]">
                     <span className="text-[var(--color-muted)]">For:</span> {product.roles.join(', ')}
                   </p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  <ul className="mt-6 flex flex-wrap gap-2">
                     {product.features.slice(0, 4).map((feature) => (
                       <li key={feature} className="chip">
                         {feature}
@@ -99,11 +98,11 @@ export default function ProductsPage() {
                   </ul>
                   <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--color-line)] pt-6">
                     <Link to={productHref(product.slug)} className="link-arrow">
-                      Product details <FiArrowUpRight aria-hidden="true" />
+                      Product details <PiArrowUpRight aria-hidden="true" />
                     </Link>
                     {product.demoHref ? (
                       <Link to={product.demoHref} className="link-arrow text-[var(--color-muted)]">
-                        <FiPlay aria-hidden="true" /> Open demo
+                        <PiPlay aria-hidden="true" /> Open demo
                       </Link>
                     ) : null}
                   </div>
@@ -117,7 +116,7 @@ export default function ProductsPage() {
       <CtaSection
         eyebrow="Beyond the catalogue"
         title="Need something none of these covers? We build that too."
-        primary={{ label: 'Discuss Your Project', href: '/contact' }}
+        primary={{ label: 'Discuss your project', href: '/contact' }}
         secondary={{ label: 'Custom software', href: '/services/custom-software' }}
       />
     </>

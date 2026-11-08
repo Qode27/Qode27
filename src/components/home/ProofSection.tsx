@@ -10,7 +10,7 @@ export default function ProofSection() {
       <div className="section-shell">
         {clients.length ? (
           <div>
-            <p className="mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--color-subtle)]">Trusted by</p>
+            <p className="mono text-xs tracking-wide text-[var(--color-subtle)]">Trusted by</p>
             <ul className="mt-6 flex flex-wrap items-center gap-x-10 gap-y-6">
               {clients.map((client) => (
                 <li key={client.name} className="text-[var(--color-muted)]">
@@ -21,11 +21,11 @@ export default function ProofSection() {
           </div>
         ) : null}
         {testimonials.length ? (
-          <ul className={`grid gap-4 md:grid-cols-2 lg:grid-cols-3 ${clients.length ? 'mt-14' : ''}`}>
+          <ul className={`grid gap-4 md:grid-cols-2 lg:grid-cols-3 ${clients.length ? 'mt-16' : ''}`}>
             {testimonials.map((item, index) => (
               <li key={item.name}>
-                <Reveal delay={index * 0.05} className="surface h-full p-7">
-                  <blockquote className="text-lg leading-8 text-white">“{item.quote}”</blockquote>
+                <Reveal delay={index * 0.05} className="surface h-full p-8">
+                  <blockquote className="text-lg text-white">“{item.quote}”</blockquote>
                   <p className="mt-6 text-sm text-[var(--color-muted)]">
                     <span className="font-medium text-white">{item.name}</span> · {item.role}, {item.company}
                   </p>

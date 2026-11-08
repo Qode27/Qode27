@@ -7,7 +7,7 @@ export const scenarios = [
   {
     scenario: 'Truck parking site with high daily vehicle movement',
     problem: 'Entries, exits, slot usage, and billing tracked manually, creating disputes and weak revenue visibility.',
-    approach: 'One live system for movement records, bay allocation, duration-based billing, and site reporting.',
+    approach: 'One live system for movement records, bay allocation, duration based billing, and site reporting.',
     product: 'parking-management',
   },
   {
@@ -19,7 +19,7 @@ export const scenarios = [
   {
     scenario: 'Logistics business coordinating active jobs',
     problem: 'Status updates, billing, and operational progress sit across chats, calls, and spreadsheets.',
-    approach: 'One operating view for movement, status, and revenue, reducing follow-up effort.',
+    approach: 'One operating view for movement, status, and revenue, reducing follow up effort.',
     product: 'logistics-shipping',
   },
   {
@@ -31,7 +31,7 @@ export const scenarios = [
   {
     scenario: 'Restaurant or takeaway with high daily order volume',
     problem: 'Orders, item records, and daily sales reporting are fragmented.',
-    approach: 'Day-level control over orders, preparation, dispatch, and revenue from one interface.',
+    approach: 'Day level control over orders, preparation, dispatch, and revenue from one interface.',
     product: 'retail-takeaway',
   },
   {

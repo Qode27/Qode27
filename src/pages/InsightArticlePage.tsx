@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { FiArrowLeft } from 'react-icons/fi'
+import { PiArrowLeft } from 'react-icons/pi'
 import CtaSection from '../components/ui/CtaSection'
 import Seo from '../components/ui/Seo'
 import { SITE_URL } from '../data/company'
@@ -27,10 +27,10 @@ export default function InsightArticlePage() {
   return (
     <>
       <Seo title={`${article.title} | Qode27 Insights`} description={article.excerpt} canonicalPath={`/insights/${article.slug}`} jsonLd={jsonLd} />
-      <article className="pb-16 pt-32 sm:pt-40">
-        <div className="mx-auto max-w-3xl px-6 sm:px-8">
+      <article className="pb-16 pt-24">
+        <div className="mx-auto max-w-3xl px-6 pt-8 sm:px-8 sm:pt-16">
           <Link to="/insights" className="link-arrow text-sm text-[var(--color-muted)]">
-            <FiArrowLeft aria-hidden="true" /> All insights
+            <PiArrowLeft aria-hidden="true" /> All insights
           </Link>
           <p className="eyebrow mt-10">{category?.name}</p>
           <h1 className="display-lg mt-6">{article.title}</h1>

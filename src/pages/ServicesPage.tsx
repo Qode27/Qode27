@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi'
+import { PiArrowRight, PiArrowUpRight } from 'react-icons/pi'
 import Button from '../components/ui/Button'
 import CtaSection from '../components/ui/CtaSection'
 import PageHero from '../components/ui/PageHero'
@@ -18,7 +18,7 @@ const engagementPaths = [
   },
   {
     title: 'Extend a product',
-    text: 'When a product covers most of what you need, we build the business-specific modules around it.',
+    text: 'When a product covers most of what you need, we build the business specific modules around it.',
     href: '/services/custom-software',
     cta: 'How extension works',
   },
@@ -45,10 +45,10 @@ export default function ServicesPage() {
         actions={
           <>
             <Button href="/contact">
-              Discuss Your Project <FiArrowRight aria-hidden="true" />
+              Discuss your project <PiArrowRight aria-hidden="true" />
             </Button>
             <Button href="#service-list" variant="secondary">
-              Explore Our Capabilities
+              See our capabilities
             </Button>
           </>
         }
@@ -66,7 +66,7 @@ export default function ServicesPage() {
                   </div>
                   <h2 className="display-md mt-6">{service.name}</h2>
                   <p className="mt-4 text-lg font-medium text-white">{service.outcome}</p>
-                  <p className="mt-4 max-w-xl leading-7 text-[var(--color-muted)]">{service.summary}</p>
+                  <p className="mt-4 max-w-xl text-[var(--color-muted)]">{service.summary}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {service.capabilities.slice(0, 4).map((capability) => (
                       <li key={capability.title} className="chip">
@@ -75,7 +75,7 @@ export default function ServicesPage() {
                     ))}
                   </ul>
                   <Link to={`/services/${service.slug}`} className="link-arrow mt-8">
-                    Explore {service.shortName.toLowerCase()} <FiArrowUpRight aria-hidden="true" />
+                    Explore {service.shortName.toLowerCase()} <PiArrowUpRight aria-hidden="true" />
                   </Link>
                 </div>
                 <ServiceVisual kind={service.visual} className={index % 2 === 1 ? 'lg:order-1' : ''} />
@@ -92,15 +92,15 @@ export default function ServicesPage() {
             title="Three paths to the right system."
             text="Every engagement begins with your workflow. Where it leads depends on how closely an existing product fits."
           />
-          <ol className="mt-14 grid gap-4 md:grid-cols-3">
+          <ol className="mt-16 grid gap-4 md:grid-cols-2 md:[&>*:first-child]:col-span-2">
             {engagementPaths.map((path, index) => (
               <li key={path.title}>
-                <Reveal delay={index * 0.06} className="paper-card flex h-full flex-col p-7">
+                <Reveal delay={index * 0.06} className="paper-card flex h-full flex-col p-8">
                   <span className="mono text-sm text-[var(--color-ink-muted)]">0{index + 1}</span>
-                  <h3 className="mt-8 font-display text-2xl font-semibold tracking-[-0.03em]">{path.title}</h3>
-                  <p className="mt-3 flex-1 leading-7 text-[var(--color-ink-muted)]">{path.text}</p>
+                  <h3 className="mt-8 font-display text-2xl font-semibold tracking-tight">{path.title}</h3>
+                  <p className="mt-3 flex-1 text-[var(--color-ink-muted)]">{path.text}</p>
                   <Link to={path.href} className="mt-8 inline-flex items-center gap-2 font-semibold text-[var(--color-ink)]">
-                    {path.cta} <FiArrowRight aria-hidden="true" />
+                    {path.cta} <PiArrowRight aria-hidden="true" />
                   </Link>
                 </Reveal>
               </li>
@@ -109,7 +109,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CtaSection title="Not sure which service fits? Start with the workflow." primary={{ label: 'Talk to Our Team', href: '/contact' }} />
+      <CtaSection title="Not sure which service fits? Start with the workflow." primary={{ label: 'Talk to our team', href: '/contact' }} />
     </>
   )
 }

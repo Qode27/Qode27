@@ -11,7 +11,7 @@ type WorkflowTrackProps = {
 export default function WorkflowTrack({ steps, accent = 'var(--color-accent)', tone = 'dark', label = 'Workflow' }: WorkflowTrackProps) {
   const reduce = useReducedMotion()
   const lineColor = tone === 'dark' ? 'bg-[var(--color-line-strong)]' : 'bg-black/15'
-  const cardClass = tone === 'dark' ? 'border-[var(--color-line)] bg-[var(--color-surface)]' : 'border-black/10 bg-white'
+  const cardClass = tone === 'dark' ? 'bg-[var(--color-surface)]' : 'bg-white'
   return (
     <ol aria-label={label} className="relative grid gap-4 md:auto-cols-fr md:grid-flow-col md:gap-3">
         {steps.map((step, index) => (
@@ -21,9 +21,9 @@ export default function WorkflowTrack({ steps, accent = 'var(--color-accent)', t
                 initial={reduce ? false : { scale: 0.6, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border text-[0.72rem] font-semibold mono"
-                style={{ borderColor: accent, color: tone === 'dark' ? '#fff' : 'var(--color-ink)', background: tone === 'dark' ? '#0a0e18' : '#fff' }}
+                transition={{ delay: index * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border text-xs font-semibold mono"
+                style={{ borderColor: accent, color: tone === 'dark' ? '#fff' : 'var(--color-ink)', background: tone === 'dark' ? '#1f1f1f' : '#fff' }}
               >
                 {String(index + 1).padStart(2, '0')}
               </Motion.span>
@@ -35,12 +35,12 @@ export default function WorkflowTrack({ steps, accent = 'var(--color-accent)', t
                     initial={reduce ? false : { scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.2 + index * 0.08, duration: 0.6 }}
+                    transition={{ delay: 0.2 + index * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </span>
               ) : null}
             </div>
-            <div className={`flex-1 rounded-xl border px-4 py-3 text-[0.92rem] font-medium ${cardClass}`}>{step}</div>
+            <div className={`flex-1 rounded-xl px-4 py-3 text-sm font-medium ${cardClass}`}>{step}</div>
           </li>
         ))}
     </ol>

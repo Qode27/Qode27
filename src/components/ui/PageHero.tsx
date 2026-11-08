@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { motion as Motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { FiChevronRight } from 'react-icons/fi'
+import { PiCaretRight } from 'react-icons/pi'
 import Container from './Container'
 
 type Crumb = { label: string; href?: string }
@@ -22,22 +22,20 @@ export default function PageHero({ eyebrow, title, text, actions, aside, breadcr
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 24 },
+          initial: { opacity: 0, y: 16 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
+          transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
         }
 
   return (
-    <section className={`relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40 ${className}`.trim()}>
-      <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
-      <div aria-hidden="true" className="glow-accent pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem]" />
-      <Container className="relative">
+    <section className={`relative overflow-hidden pb-16 pt-24 sm:pb-24 ${className}`.trim()}>
+      <Container className="relative pt-8 sm:pt-16">
         {breadcrumbs ? (
           <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-[var(--color-subtle)]">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--color-subtle)]">
               {breadcrumbs.map((crumb, index) => (
-                <li key={crumb.label} className="flex items-center gap-1.5">
-                  {index > 0 ? <FiChevronRight aria-hidden="true" className="h-3.5 w-3.5" /> : null}
+                <li key={crumb.label} className="flex items-center gap-2">
+                  {index > 0 ? <PiCaretRight aria-hidden="true" className="h-3.5 w-3.5" /> : null}
                   {crumb.href ? (
                     <Link to={crumb.href} className="hover:text-white">
                       {crumb.label}
@@ -57,7 +55,7 @@ export default function PageHero({ eyebrow, title, text, actions, aside, breadcr
             <Motion.p className="eyebrow" {...enter(0)}>
               {eyebrow}
             </Motion.p>
-            <Motion.h1 className="display-lg mt-6" {...enter(0.06)}>
+            <Motion.h1 className="display-lg hero-heading mt-6" {...enter(0.06)}>
               {title}
             </Motion.h1>
             {text ? (

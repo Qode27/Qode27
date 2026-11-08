@@ -25,11 +25,11 @@ export function BrandGlyph({ className = '' }: { className?: string }) {
 
 export default function BrandMark({ className = '', showWordmark = true, tone = 'dark' }: BrandMarkProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`.trim()}>
+    <span className={`inline-flex items-center gap-3 ${className}`.trim()}>
       <BrandGlyph className="h-8 w-8 shrink-0" />
       {showWordmark ? (
         <span
-          className={`font-display text-[1.32rem] font-semibold leading-none tracking-[-0.04em] ${tone === 'dark' ? 'text-white' : 'text-[var(--color-ink)]'}`}
+          className={`font-display text-xl font-semibold leading-none tracking-tighter ${tone === 'dark' ? 'text-white' : 'text-[var(--color-ink)]'}`}
         >
           Qode<span className="text-[var(--color-gold)]">27</span>
         </span>

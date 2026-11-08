@@ -1,22 +1,22 @@
 import type { ReactNode } from 'react'
 import type { ServiceVisual as ServiceVisualKind } from '../../data/services'
 
-const ACCENT = '#4c8dff'
-const VIOLET = '#8b7eff'
-const GOLD = '#d6a648'
-const LINE = 'rgba(148,163,196,0.28)'
-const TEXT = '#cfd6e4'
-const SUBTLE = '#7b8598'
+const ACCENT = '#588ee4'
+const VIOLET = '#8a8a8a' // secondary strokes: neutral
+const GOLD = '#f5f5f5' // highlight: white
+const LINE = 'rgba(255,255,255,0.18)'
+const TEXT = '#d4d4d4'
+const SUBTLE = '#8a8a8a'
 
-function Box({ x, y, w, h, label, sub, stroke = LINE, fill = 'rgba(18,25,39,0.9)' }: { x: number; y: number; w: number; h: number; label: string; sub?: string; stroke?: string; fill?: string }) {
+function Box({ x, y, w, h, label, sub, stroke = LINE, fill = 'rgba(39,39,39,0.9)' }: { x: number; y: number; w: number; h: number; label: string; sub?: string; stroke?: string; fill?: string }) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx="10" fill={fill} stroke={stroke} />
-      <text x={x + 14} y={y + (sub ? h / 2 - 3 : h / 2 + 4)} fill={TEXT} fontSize="12.5" fontWeight="600" fontFamily="Inter, sans-serif">
+      <text x={x + 14} y={y + (sub ? h / 2 - 3 : h / 2 + 4)} fill={TEXT} fontSize="12.5" fontWeight="600" fontFamily="Geist, sans-serif">
         {label}
       </text>
       {sub ? (
-        <text x={x + 14} y={y + h / 2 + 13} fill={SUBTLE} fontSize="10.5" fontFamily="Inter, sans-serif">
+        <text x={x + 14} y={y + h / 2 + 13} fill={SUBTLE} fontSize="10.5" fontFamily="Geist, sans-serif">
           {sub}
         </text>
       ) : null}
@@ -44,7 +44,7 @@ function Frame({ children, label }: { children: ReactNode; label: string }) {
 function Architecture() {
   const layers = [
     { label: 'People & roles', sub: 'Who acts, who approves' },
-    { label: 'Interface', sub: 'Task-focused screens' },
+    { label: 'Interface', sub: 'Task focused screens' },
     { label: 'Workflow & rules', sub: 'States, approvals, validations' },
     { label: 'Records', sub: 'Single system of record' },
     { label: 'Reporting', sub: 'Decisions, not just data' },
@@ -67,7 +67,7 @@ function Architecture() {
 function Browser() {
   return (
     <Frame label="A responsive web application shown on a desktop browser window and a phone">
-      <rect x="20" y="30" width="400" height="300" rx="14" fill="rgba(18,25,39,0.9)" stroke={LINE} />
+      <rect x="20" y="30" width="400" height="300" rx="14" fill="rgba(39,39,39,0.9)" stroke={LINE} />
       <line x1="20" y1="62" x2="420" y2="62" stroke={LINE} />
       {[40, 54, 68].map((cx) => (
         <circle key={cx} cx={cx} cy="46" r="4" fill="rgba(255,255,255,0.15)" />
@@ -77,7 +77,7 @@ function Browser() {
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x="34" y={82 + i * 26} width={i === 1 ? 60 : 50} height="8" rx="4" fill={i === 1 ? ACCENT : 'rgba(255,255,255,0.12)'} />
       ))}
-      <text x="126" y="92" fill={TEXT} fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif">
+      <text x="126" y="92" fill={TEXT} fontSize="13" fontWeight="600" fontFamily="Geist, sans-serif">
         Operations dashboard
       </text>
       {[0, 1, 2].map((i) => (
@@ -85,11 +85,11 @@ function Browser() {
       ))}
       <rect x="126" y="176" width="276" height="136" rx="8" fill="none" stroke={LINE} />
       <Flow d="M 140 290 C 190 250 220 270 260 230 S 340 200 388 196" />
-      <rect x="440" y="120" width="104" height="210" rx="16" fill="rgba(18,25,39,0.95)" stroke={VIOLET} />
+      <rect x="440" y="120" width="104" height="210" rx="16" fill="rgba(39,39,39,0.95)" stroke={VIOLET} />
       <rect x="452" y="146" width="80" height="34" rx="6" fill="none" stroke={LINE} />
       <rect x="452" y="188" width="80" height="34" rx="6" fill="none" stroke={LINE} />
       <rect x="452" y="230" width="80" height="70" rx="6" fill="none" stroke={LINE} />
-      <text x="20" y="372" fill={SUBTLE} fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <text x="20" y="372" fill={SUBTLE} fontSize="11" fontFamily="Geist Mono, monospace">
         One codebase · desktop, tablet, and phone layouts
       </text>
     </Frame>
@@ -99,12 +99,12 @@ function Browser() {
 function Platform() {
   const tenants = ['Customer A', 'Customer B', 'Customer C']
   return (
-    <Frame label="A multi-tenant SaaS platform: a shared core with configurable modules serving several customers">
-      <circle cx="280" cy="200" r="92" fill="rgba(76,141,255,0.06)" stroke={ACCENT} strokeOpacity="0.5" />
-      <text x="280" y="192" textAnchor="middle" fill={TEXT} fontSize="14" fontWeight="600" fontFamily="Inter, sans-serif">
+    <Frame label="A multitenant SaaS platform: a shared core with configurable modules serving several customers">
+      <circle cx="280" cy="200" r="92" fill="rgba(88,142,228,0.06)" stroke={ACCENT} strokeOpacity="0.5" />
+      <text x="280" y="192" textAnchor="middle" fill={TEXT} fontSize="14" fontWeight="600" fontFamily="Geist, sans-serif">
         Platform core
       </text>
-      <text x="280" y="211" textAnchor="middle" fill={SUBTLE} fontSize="10.5" fontFamily="Inter, sans-serif">
+      <text x="280" y="211" textAnchor="middle" fill={SUBTLE} fontSize="10.5" fontFamily="Geist, sans-serif">
         Tenancy · roles · configuration
       </text>
       {['Module', 'Module', 'Module', 'Module'].map((m, i) => {
@@ -114,8 +114,8 @@ function Platform() {
         return (
           <g key={i}>
             <Flow d={`M ${280 + Math.cos(a) * 92} ${200 + Math.sin(a) * 92} L ${x - Math.cos(a) * 22} ${y - Math.sin(a) * 22}`} color={VIOLET} />
-            <rect x={x - 34} y={y - 14} width="68" height="28" rx="14" fill="rgba(18,25,39,0.95)" stroke={VIOLET} strokeOpacity="0.7" />
-            <text x={x} y={y + 4} textAnchor="middle" fill={TEXT} fontSize="10.5" fontFamily="Inter, sans-serif">
+            <rect x={x - 34} y={y - 14} width="68" height="28" rx="14" fill="rgba(39,39,39,0.95)" stroke={VIOLET} strokeOpacity="0.7" />
+            <text x={x} y={y + 4} textAnchor="middle" fill={TEXT} fontSize="10.5" fontFamily="Geist, sans-serif">
               {m} {i + 1}
             </text>
           </g>
@@ -123,8 +123,8 @@ function Platform() {
       })}
       {tenants.map((tenant, i) => (
         <g key={tenant}>
-          <rect x={30 + i * 180} y="360" width="140" height="40" rx="10" fill="rgba(18,25,39,0.9)" stroke={i === 1 ? GOLD : LINE} />
-          <text x={100 + i * 180} y="384" textAnchor="middle" fill={TEXT} fontSize="11.5" fontFamily="Inter, sans-serif">
+          <rect x={30 + i * 180} y="360" width="140" height="40" rx="10" fill="rgba(39,39,39,0.9)" stroke={i === 1 ? GOLD : LINE} />
+          <text x={100 + i * 180} y="384" textAnchor="middle" fill={TEXT} fontSize="11.5" fontFamily="Geist, sans-serif">
             {tenant}
           </text>
           <Flow d={`M ${100 + i * 180} 360 C ${100 + i * 180} 320 280 330 280 292`} />
@@ -141,8 +141,8 @@ function Automation() {
       <Box x={210} y={40} w={130} h={52} label="Validate" sub="Rules applied" />
       <Flow d="M 150 66 L 210 66" />
       <g>
-        <polygon points="470,30 530,66 470,102 410,66" fill="rgba(18,25,39,0.95)" stroke={ACCENT} />
-        <text x="470" y="70" textAnchor="middle" fill={TEXT} fontSize="11.5" fontWeight="600" fontFamily="Inter, sans-serif">
+        <polygon points="470,30 530,66 470,102 410,66" fill="rgba(39,39,39,0.95)" stroke={ACCENT} />
+        <text x="470" y="70" textAnchor="middle" fill={TEXT} fontSize="11.5" fontWeight="600" fontFamily="Geist, sans-serif">
           Approve?
         </text>
       </g>
@@ -153,7 +153,7 @@ function Automation() {
       <Flow d="M 430 82 C 380 120 300 130 280 180" color={GOLD} />
       <Box x={300} y={300} w={240} h={56} label="Record updated" sub="Status visible to everyone" stroke={ACCENT} />
       <Flow d="M 465 232 L 465 300" />
-      <text x="20" y="390" fill={SUBTLE} fontSize="11" fontFamily="JetBrains Mono, monospace">
+      <text x="20" y="390" fill={SUBTLE} fontSize="11" fontFamily="Geist Mono, monospace">
         No chasing · no re-keying · full status trail
       </text>
     </Frame>
@@ -161,39 +161,39 @@ function Automation() {
 }
 
 function Design() {
-  const swatches = ['#05070c', '#121927', ACCENT, VIOLET, GOLD, '#eef1f6']
+  const swatches = ['#000000', '#1f1f1f', '#272727', '#737373', ACCENT, '#f5f5f5']
   return (
     <Frame label="A design system: colour tokens, a type scale, and reusable interface components">
-      <text x="30" y="46" fill={SUBTLE} fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+      <text x="30" y="46" fill={SUBTLE} fontSize="10.5" fontFamily="Geist Mono, monospace">
         TOKENS
       </text>
       {swatches.map((color, i) => (
         <rect key={color} x={30 + i * 46} y="58" width="36" height="36" rx="8" fill={color} stroke={LINE} />
       ))}
-      <text x="330" y="46" fill={SUBTLE} fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+      <text x="330" y="46" fill={SUBTLE} fontSize="10.5" fontFamily="Geist Mono, monospace">
         TYPE
       </text>
       {[28, 20, 14, 11].map((size, i) => (
-        <text key={size} x="330" y={78 + i * 30} fill={TEXT} fontSize={size} fontWeight={i < 2 ? 600 : 400} fontFamily="Inter Tight, Inter, sans-serif">
+        <text key={size} x="330" y={78 + i * 30} fill={TEXT} fontSize={size} fontWeight={i < 2 ? 600 : 400} fontFamily="Geist, sans-serif">
           Aa {size}
         </text>
       ))}
-      <text x="30" y="150" fill={SUBTLE} fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+      <text x="30" y="150" fill={SUBTLE} fontSize="10.5" fontFamily="Geist Mono, monospace">
         COMPONENTS
       </text>
-      <rect x="30" y="164" width="120" height="38" rx="19" fill="#eef1f6" />
-      <text x="90" y="187" textAnchor="middle" fill="#05070c" fontSize="12" fontWeight="600" fontFamily="Inter, sans-serif">
+      <rect x="30" y="164" width="120" height="38" rx="19" fill="#f5f5f5" />
+      <text x="90" y="187" textAnchor="middle" fill="#000000" fontSize="12" fontWeight="600" fontFamily="Geist, sans-serif">
         Primary
       </text>
       <rect x="164" y="164" width="120" height="38" rx="19" fill="none" stroke={LINE} />
-      <text x="224" y="187" textAnchor="middle" fill={TEXT} fontSize="12" fontFamily="Inter, sans-serif">
+      <text x="224" y="187" textAnchor="middle" fill={TEXT} fontSize="12" fontFamily="Geist, sans-serif">
         Secondary
       </text>
-      <rect x="30" y="220" width="254" height="42" rx="10" fill="rgba(5,7,12,0.6)" stroke={ACCENT} />
-      <text x="44" y="246" fill={SUBTLE} fontSize="12" fontFamily="Inter, sans-serif">
+      <rect x="30" y="220" width="254" height="42" rx="10" fill="#000000" stroke={ACCENT} />
+      <text x="44" y="246" fill={SUBTLE} fontSize="12" fontFamily="Geist, sans-serif">
         Field with focus state
       </text>
-      <rect x="30" y="280" width="500" height="110" rx="14" fill="rgba(18,25,39,0.9)" stroke={LINE} />
+      <rect x="30" y="280" width="500" height="110" rx="14" fill="rgba(39,39,39,0.9)" stroke={LINE} />
       <rect x="48" y="300" width="140" height="10" rx="5" fill="rgba(255,255,255,0.18)" />
       <rect x="48" y="320" width="240" height="8" rx="4" fill="rgba(255,255,255,0.08)" />
       <rect x="48" y="336" width="200" height="8" rx="4" fill="rgba(255,255,255,0.08)" />
@@ -209,8 +209,8 @@ function Infrastructure() {
     <Frame label="Backend and delivery: an automated pipeline from commit to deployment feeding application services, authentication, and a PostgreSQL database">
       {steps.map((step, i) => (
         <g key={step}>
-          <rect x={20 + i * 135} y="40" width="110" height="44" rx="22" fill="rgba(18,25,39,0.9)" stroke={i === 3 ? GOLD : LINE} />
-          <text x={75 + i * 135} y="67" textAnchor="middle" fill={TEXT} fontSize="12" fontWeight="600" fontFamily="Inter, sans-serif">
+          <rect x={20 + i * 135} y="40" width="110" height="44" rx="22" fill="rgba(39,39,39,0.9)" stroke={i === 3 ? GOLD : LINE} />
+          <text x={75 + i * 135} y="67" textAnchor="middle" fill={TEXT} fontSize="12" fontWeight="600" fontFamily="Geist, sans-serif">
             {step}
           </text>
           {i < steps.length - 1 ? <Flow d={`M ${130 + i * 135} 62 L ${155 + i * 135} 62`} /> : null}
@@ -240,7 +240,7 @@ const visuals: Record<ServiceVisualKind, () => ReactNode> = {
 export default function ServiceVisual({ kind, className = '' }: { kind: ServiceVisualKind; className?: string }) {
   const Visual = visuals[kind]
   return (
-    <div className={`relative rounded-[1.5rem] border border-[var(--color-line)] bg-[radial-gradient(80%_80%_at_70%_20%,rgba(76,141,255,0.10),transparent),var(--color-surface)] p-4 sm:p-6 ${className}`.trim()}>
+    <div className={`relative rounded-3xl bg-[var(--color-surface)] p-4 sm:p-6 ${className}`.trim()}>
       <Visual />
     </div>
   )

@@ -12,7 +12,7 @@ type ProductExtras = {
   roles: string[]
   /** Module groups shown on the product page. */
   modules: ProductModuleGroup[]
-  accent: string
+
 }
 
 const extras: Record<SolutionSlug, ProductExtras> = {
@@ -23,9 +23,8 @@ const extras: Record<SolutionSlug, ProductExtras> = {
     modules: [
       { name: 'Patient & Appointment', items: ['Patient registration', 'Appointment scheduling', 'OPD / IPD intake', 'Doctor schedules'] },
       { name: 'Clinical Care', items: ['Doctor consultation', 'Prescriptions', 'Lab & radiology', 'Ward occupancy'] },
-      { name: 'Billing & Reports', items: ['Invoicing', 'Doctor signatures', 'Role-based access', 'Operational analytics'] },
+      { name: 'Billing & Reports', items: ['Invoicing', 'Doctor signatures', 'Role based access', 'Operational analytics'] },
     ],
-    accent: '#2dd4bf',
   },
   hrms: {
     label: 'HRMS',
@@ -36,7 +35,6 @@ const extras: Record<SolutionSlug, ProductExtras> = {
       { name: 'Time', items: ['Attendance management', 'Leave and approvals'] },
       { name: 'Operations', items: ['Approval workflows', 'Payroll visibility', 'Hiring pipeline', 'Organization reporting'] },
     ],
-    accent: '#7c8efc',
   },
   'inventory-management': {
     label: 'Inventory',
@@ -47,7 +45,6 @@ const extras: Record<SolutionSlug, ProductExtras> = {
       { name: 'Movement', items: ['Inward entries', 'Outward entries', 'Purchase orders'] },
       { name: 'Control', items: ['Dispatch control', 'Vendor coordination', 'Inventory reporting'] },
     ],
-    accent: '#f59e0b',
   },
   'parking-management': {
     label: 'Truck Parking',
@@ -56,9 +53,8 @@ const extras: Record<SolutionSlug, ProductExtras> = {
     modules: [
       { name: 'Movement', items: ['Vehicle entry', 'Vehicle exit', 'Movement history'] },
       { name: 'Site', items: ['Bay allocation', 'Slot occupancy'] },
-      { name: 'Revenue', items: ['Duration-based billing', 'Revenue monitoring', 'Dashboard reporting'] },
+      { name: 'Revenue', items: ['Duration based billing', 'Revenue monitoring', 'Dashboard reporting'] },
     ],
-    accent: '#facc15',
   },
   'coaching-management': {
     label: 'Coaching Management',
@@ -67,9 +63,8 @@ const extras: Record<SolutionSlug, ProductExtras> = {
     modules: [
       { name: 'Students', items: ['Admissions', 'Student records'] },
       { name: 'Academics', items: ['Batch management', 'Attendance tracking'] },
-      { name: 'Administration', items: ['Fee records', 'Dues follow-up', 'Institute reporting'] },
+      { name: 'Administration', items: ['Fee records', 'Dues follow up', 'Institute reporting'] },
     ],
-    accent: '#a78bfa',
   },
   'accounting-firm': {
     label: 'CA Practice',
@@ -80,7 +75,6 @@ const extras: Record<SolutionSlug, ProductExtras> = {
       { name: 'Compliance', items: ['GST and tax tracking', 'Filing checkpoints'] },
       { name: 'Revenue', items: ['Invoice management', 'Collections reporting'] },
     ],
-    accent: '#38bdf8',
   },
   'retail-takeaway': {
     label: 'Restaurant & Takeaway',
@@ -91,7 +85,6 @@ const extras: Record<SolutionSlug, ProductExtras> = {
       { name: 'Catalogue', items: ['Item records'] },
       { name: 'Performance', items: ['Revenue tracking', 'Daily operations visibility', 'Sales reporting'] },
     ],
-    accent: '#fb7185',
   },
   'logistics-shipping': {
     label: 'Logistics & Shipping',
@@ -102,7 +95,6 @@ const extras: Record<SolutionSlug, ProductExtras> = {
       { name: 'Operations', items: ['Centralized workflow management', 'Exception handling'] },
       { name: 'Business', items: ['Revenue visibility', 'Operational reporting'] },
     ],
-    accent: '#60a5fa',
   },
   'port-operations': {
     label: 'Port Operations',
@@ -113,7 +105,6 @@ const extras: Record<SolutionSlug, ProductExtras> = {
       { name: 'Records', items: ['Operational records', 'Workflow monitoring'] },
       { name: 'Oversight', items: ['Reporting and oversight', 'Centralized management'] },
     ],
-    accent: '#22d3ee',
   },
   'crm-sales': {
     label: 'CRM & Sales',
@@ -121,14 +112,16 @@ const extras: Record<SolutionSlug, ProductExtras> = {
     roles: ['Sales Director', 'Account Executive', 'RevOps'],
     modules: [
       { name: 'Pipeline', items: ['Pipeline board', 'Deal tracking'] },
-      { name: 'Leads', items: ['Lead scoring', 'Next-action workflow'] },
+      { name: 'Leads', items: ['Lead scoring', 'Next action workflow'] },
       { name: 'Forecast', items: ['Revenue forecast reporting', 'Stage health'] },
     ],
-    accent: '#34d399',
   },
 }
 
-export type Product = Solution & ProductExtras & { demoHref?: string }
+/** Single site accent; products are distinguished by name and content, not colour. */
+export const PRODUCT_ACCENT = '#588ee4'
+
+export type Product = Solution & ProductExtras & { demoHref?: string; accent: string }
 
 /** Display order: flagship hospital management first. */
 const order: SolutionSlug[] = [
@@ -148,7 +141,7 @@ export const products: Product[] = order.map((slug) => {
   const solution = solutions.find((item) => item.slug === slug) as Solution
   const demo = getDemoAppBySolutionSlug(slug)
   const demoHref = demo && demo.demoEnabled && !demo.requestDemoOnly ? getDemoRoute(demo.slug) : undefined
-  return { ...solution, ...extras[slug], demoHref }
+  return { ...solution, ...extras[slug], accent: PRODUCT_ACCENT, demoHref }
 })
 
 export function getProductBySlug(slug?: string) {

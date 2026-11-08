@@ -10,9 +10,8 @@ type HeroSceneProps = {
   onFail?: () => void
 }
 
-const ACCENT = new THREE.Color('#4c8dff')
-const VIOLET = new THREE.Color('#8b7eff')
-const GOLD = new THREE.Color('#d6a648')
+const ACCENT = new THREE.Color('#588ee4')
+const NEUTRAL = new THREE.Color('#d4d4d4')
 
 /**
  * "Qode core": a faceted metallic core (the platform) with three tilted orbits
@@ -66,14 +65,14 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
     }
 
     // Lighting: cool key, violet rim, warm brand accent from below.
-    scene.add(new THREE.AmbientLight(0x8fa6ff, 0.25))
-    const key = new THREE.DirectionalLight(0xdfe8ff, 1.6)
+    scene.add(new THREE.AmbientLight(0xffffff, 0.2))
+    const key = new THREE.DirectionalLight(0xffffff, 1.6)
     key.position.set(4, 6, 6)
     scene.add(key)
-    const rim = new THREE.PointLight(VIOLET, 40, 30)
+    const rim = new THREE.PointLight(NEUTRAL, 30, 30)
     rim.position.set(-5, 2, -4)
     scene.add(rim)
-    const warm = new THREE.PointLight(GOLD, 18, 20)
+    const warm = new THREE.PointLight(ACCENT, 18, 20)
     warm.position.set(2, -4, 3)
     scene.add(warm)
 
@@ -84,7 +83,7 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
     const coreGeometry = track(new THREE.IcosahedronGeometry(1.25, 0))
     const coreMaterial = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0x23356a,
+        color: 0x2a2a2a,
         metalness: 0.85,
         roughness: 0.22,
         clearcoat: 1,
@@ -102,7 +101,7 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
     root.add(shell)
 
     const haloGeometry = track(new THREE.TorusGeometry(1.5, 0.012, 8, 160))
-    const haloMaterial = track(new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.85 }))
+    const haloMaterial = track(new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.85 }))
     const halo = new THREE.Mesh(haloGeometry, haloMaterial)
     halo.rotation.x = Math.PI / 2.2
     root.add(halo)
@@ -115,11 +114,11 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
     ]
 
     const orbitGroups: THREE.Group[] = []
-    const orbitLineMaterial = track(new THREE.MeshBasicMaterial({ color: 0x9fb4e6, transparent: true, opacity: 0.16 }))
+    const orbitLineMaterial = track(new THREE.MeshBasicMaterial({ color: 0xbfbfbf, transparent: true, opacity: 0.16 }))
     const nodeGeometry = track(new THREE.SphereGeometry(0.075, 16, 16))
     const nodeHaloGeometry = track(new THREE.SphereGeometry(0.17, 16, 16))
-    const nodeMaterial = track(new THREE.MeshBasicMaterial({ color: 0xdce6ff }))
-    const nodeGoldMaterial = track(new THREE.MeshBasicMaterial({ color: GOLD }))
+    const nodeMaterial = track(new THREE.MeshBasicMaterial({ color: 0xf5f5f5 }))
+    const nodeAccentMaterial = track(new THREE.MeshBasicMaterial({ color: ACCENT }))
     const nodeHaloMaterial = track(
       new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }),
     )
@@ -137,7 +136,7 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
         const angle = (i / count) * Math.PI * 2 + orbitIndex * 0.7
         const node = new THREE.Group()
         node.position.set(Math.cos(angle) * def.radius, Math.sin(angle) * def.radius, 0)
-        node.add(new THREE.Mesh(nodeGeometry, (i + orbitIndex) % 4 === 0 ? nodeGoldMaterial : nodeMaterial))
+        node.add(new THREE.Mesh(nodeGeometry, (i + orbitIndex) % 4 === 0 ? nodeAccentMaterial : nodeMaterial))
         node.add(new THREE.Mesh(nodeHaloGeometry, nodeHaloMaterial))
         group.add(node)
         nodes.push(node)
@@ -158,7 +157,7 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
     const pulseGeometry = track(new THREE.BufferGeometry())
     pulseGeometry.setAttribute('position', new THREE.BufferAttribute(pulsePositions, 3))
     const pulseMaterial = track(
-      new THREE.PointsMaterial({ color: 0xbfd4ff, size: 0.09, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }),
+      new THREE.PointsMaterial({ color: 0xa9c6f3, size: 0.09, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }),
     )
     const pulses = new THREE.Points(pulseGeometry, pulseMaterial)
     root.add(pulses)
@@ -177,7 +176,7 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
     }
     const starGeometry = track(new THREE.BufferGeometry())
     starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
-    const starMaterial = track(new THREE.PointsMaterial({ color: 0x8ea2d8, size: 0.03, transparent: true, opacity: 0.55, depthWrite: false }))
+    const starMaterial = track(new THREE.PointsMaterial({ color: 0x8a8a8a, size: 0.03, transparent: true, opacity: 0.55, depthWrite: false }))
     scene.add(new THREE.Points(starGeometry, starMaterial))
 
     // Sizing
@@ -202,13 +201,11 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
       pointer.tx = (event.clientX / window.innerWidth - 0.5) * 2
       pointer.ty = (event.clientY / window.innerHeight - 0.5) * 2
     }
+    // Scroll position is sampled inside the render loop (which only runs while the hero is
+    // visible), so no scroll listener is attached.
     let scrollProgress = 0
-    const onScroll = () => {
-      scrollProgress = Math.min(1, window.scrollY / Math.max(1, window.innerHeight))
-    }
     if (!reducedMotion) {
       window.addEventListener('pointermove', onPointerMove, { passive: true })
-      window.addEventListener('scroll', onScroll, { passive: true })
     }
 
     const worldA = new THREE.Vector3()
@@ -231,6 +228,7 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
 
     const renderFrame = () => {
       const elapsed = clock.getElapsedTime()
+      scrollProgress = Math.min(1, window.scrollY / Math.max(1, window.innerHeight))
       pointer.x += (pointer.tx - pointer.x) * 0.04
       pointer.y += (pointer.ty - pointer.y) * 0.04
 
@@ -301,7 +299,6 @@ export default function HeroScene({ nodeCount = 10, reducedMotion = false, onRea
       resizeObserver.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('scroll', onScroll)
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
       disposables.forEach((item) => item.dispose())
       roomEnvironment.dispose()

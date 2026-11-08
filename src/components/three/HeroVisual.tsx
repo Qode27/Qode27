@@ -41,35 +41,23 @@ export function HeroFallback({ className = '' }: { className?: string }) {
   ]
   return (
     <svg viewBox="0 0 600 600" className={className} role="img" aria-label="Abstract illustration of connected software products orbiting a central platform">
-      <defs>
-        <radialGradient id="hf-core" cx="40%" cy="35%" r="70%">
-          <stop offset="0" stopColor="#3a4c7c" />
-          <stop offset="0.6" stopColor="#141b30" />
-          <stop offset="1" stopColor="#070a12" />
-        </radialGradient>
-        <radialGradient id="hf-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#4c8dff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#4c8dff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="300" cy="300" r="260" fill="url(#hf-glow)" />
-      <g fill="none" stroke="#9fb4e6" strokeOpacity="0.18">
+      <g fill="none" stroke="#bfbfbf" strokeOpacity="0.18">
         <ellipse cx="300" cy="300" rx="215" ry="120" transform="rotate(-24 300 300)" />
         <ellipse cx="300" cy="300" rx="240" ry="150" transform="rotate(38 300 300)" />
         <ellipse cx="300" cy="300" rx="200" ry="200" />
       </g>
-      <g stroke="#4c8dff" strokeOpacity="0.28">
+      <g stroke="#588ee4" strokeOpacity="0.28">
         {nodes.map(([x, y]) => (
           <line key={`${x}-${y}`} x1="300" y1="300" x2={x} y2={y} />
         ))}
       </g>
-      <polygon points="300,212 376,256 376,344 300,388 224,344 224,256" fill="url(#hf-core)" stroke="#4c8dff" strokeOpacity="0.5" />
+      <polygon points="300,212 376,256 376,344 300,388 224,344 224,256" fill="#2a2a2a" stroke="#588ee4" strokeOpacity="0.5" />
       <polygon points="300,212 376,256 300,300 224,256" fill="#ffffff" fillOpacity="0.06" />
-      <ellipse cx="300" cy="300" rx="112" ry="26" fill="none" stroke="#d6a648" strokeOpacity="0.8" />
+      <ellipse cx="300" cy="300" rx="112" ry="26" fill="none" stroke="#588ee4" strokeOpacity="0.8" />
       {nodes.map(([x, y], index) => (
         <g key={`n-${x}-${y}`}>
-          <circle cx={x} cy={y} r="12" fill="#4c8dff" fillOpacity="0.15" />
-          <circle cx={x} cy={y} r="4.5" fill={index % 4 === 0 ? '#d6a648' : '#dce6ff'} />
+          <circle cx={x} cy={y} r="12" fill="#588ee4" fillOpacity="0.15" />
+          <circle cx={x} cy={y} r="4.5" fill={index % 4 === 0 ? '#588ee4' : '#f5f5f5'} />
         </g>
       ))}
     </svg>

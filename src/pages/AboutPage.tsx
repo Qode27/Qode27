@@ -1,4 +1,4 @@
-import { FiArrowRight } from 'react-icons/fi'
+import { PiArrowRight } from 'react-icons/pi'
 import Button from '../components/ui/Button'
 import CtaSection from '../components/ui/CtaSection'
 import Reveal from '../components/ui/Reveal'
@@ -13,8 +13,8 @@ import { products } from '../data/products'
 
 const problemApproach = [
   { title: 'Start with the work, not the feature list', text: 'We sit with the people who run the operation to understand records, approvals, exceptions, and the reporting leadership relies on.' },
-  { title: 'Find the highest-friction workflows', text: 'Not everything needs software at once. We identify where manual coordination costs the most and start there.' },
-  { title: 'Combine product discipline with custom problem-solving', text: 'Where a Qode27 product fits, we configure and extend it. Where it does not, we engineer what is needed.' },
+  { title: 'Find the highest friction workflows', text: 'Not everything needs software at once. We identify where manual coordination costs the most and start there.' },
+  { title: 'Combine product discipline with custom problem solving', text: 'Where a Qode27 product fits, we configure and extend it. Where it does not, we engineer what is needed.' },
 ]
 
 export default function AboutPage() {
@@ -31,28 +31,28 @@ export default function AboutPage() {
         text="Qode27 works with businesses that want clarity, automation, and systems that scale, instead of scattered manual processes."
         actions={
           <Button href="/contact">
-            Discuss Your Project <FiArrowRight aria-hidden="true" />
+            Discuss your project <PiArrowRight aria-hidden="true" />
           </Button>
         }
       />
 
       {/* Philosophy: editorial split */}
       <section className="section rule-top">
-        <div className="section-shell grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+        <div className="section-shell grid gap-16 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow">Philosophy</p>
             <blockquote className="display-md mt-8 !font-medium">
               “Businesses do not need more software. They need one system that fits the way they work.”
             </blockquote>
           </Reveal>
-          <Reveal delay={0.08} className="space-y-6 text-lg leading-8 text-[var(--color-muted)] lg:pt-14">
+          <Reveal delay={0.08} className="space-y-6 text-lg text-[var(--color-muted)] lg:pt-16">
             <p>
               Software earns its place when it makes daily work clearer: fewer handoffs, fewer re-typed records, and fewer surprises for leadership. That is the
               standard we hold every product and engagement to.
             </p>
             <p>
               We design across multiple business environments rather than one narrow category. The {company.name} portfolio spans {products.length} industry
-              products — from hospital management to port operations — which lets us recognise patterns that single-vertical teams often miss.
+              products — from hospital management to port-operations — which lets us recognise patterns that single-vertical teams often miss.
             </p>
           </Reveal>
         </div>
@@ -77,13 +77,13 @@ export default function AboutPage() {
       <section className="section section-light">
         <div className="section-shell">
           <SectionIntro eyebrow="Approach" title="How we approach business problems." />
-          <ol className="mt-14 grid gap-10 md:grid-cols-3">
+          <ol className="mt-16 grid gap-10 md:grid-cols-2 md:[&>*:first-child]:col-span-2">
             {problemApproach.map((item, index) => (
               <li key={item.title}>
                 <Reveal delay={index * 0.06}>
-                  <span className="font-display text-6xl font-semibold tracking-[-0.05em] text-black/10">0{index + 1}</span>
-                  <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.025em]">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-[var(--color-ink-muted)]">{item.text}</p>
+                  <span className="font-display text-6xl font-semibold tracking-tighter text-white/10">0{index + 1}</span>
+                  <h3 className="mt-4 font-display text-xl font-semibold tracking-tight">{item.title}</h3>
+                  <p className="mt-3 text-[var(--color-ink-muted)]">{item.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -97,12 +97,12 @@ export default function AboutPage() {
       <section className="section">
         <div className="section-shell">
           <SectionIntro eyebrow="Engineering and product principles" title="What we will not compromise on." />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-[1.5rem] border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-16 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {principles.map((principle, index) => (
-              <li key={principle.title} className="bg-[var(--color-bg)] p-8">
+              <li key={principle.title} className="rounded-2xl bg-[var(--color-surface)] p-8">
                 <Reveal delay={(index % 3) * 0.04}>
-                  <h3 className="text-lg font-semibold tracking-[-0.015em]">{principle.title}</h3>
-                  <p className="mt-3 leading-7 text-[var(--color-muted)]">{principle.text}</p>
+                  <h3 className="text-lg font-semibold tracking-tight">{principle.title}</h3>
+                  <p className="mt-3 text-[var(--color-muted)]">{principle.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -112,11 +112,11 @@ export default function AboutPage() {
 
       {/* Delivery methodology */}
       <section className="section section-raised rule-top">
-        <div className="section-shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="section-shell grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <p className="eyebrow">Collaboration and delivery</p>
-            <h2 className="display-md mt-5">Working with us.</h2>
-            <p className="lede mt-5 max-w-md">Your team stays involved from discovery to rollout. Every milestone ends with working software reviewed together.</p>
+            <h2 className="display-md mt-6">Working with us.</h2>
+            <p className="lede mt-6 max-w-md">Your team stays involved from discovery to rollout. Every milestone ends with working software reviewed together.</p>
             <ul className="mt-10 flex flex-wrap gap-2">
               {technologyStack.map((item) => (
                 <li key={item.name} className="chip">
@@ -128,10 +128,10 @@ export default function AboutPage() {
           <ol className="grid gap-4 sm:grid-cols-2">
             {deliveryPhases.map((phase, index) => (
               <li key={phase.id}>
-                <Reveal delay={index * 0.05} className="surface h-full p-7">
+                <Reveal delay={index * 0.05} className="surface h-full p-8">
                   <span className="mono text-xs text-[var(--color-accent)]">Phase 0{index + 1}</span>
-                  <h3 className="mt-4 text-lg font-semibold tracking-[-0.015em]">{phase.title}</h3>
-                  <p className="mt-2 text-[0.94rem] leading-7 text-[var(--color-muted)]">{phase.text}</p>
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">{phase.title}</h3>
+                  <p className="mt-2 text-sm text-[var(--color-muted)]">{phase.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -148,9 +148,9 @@ export default function AboutPage() {
               ['Industry products', `${products.length} platforms with interactive demos`],
               ['Sectors served', industries.map((industry) => industry.name).join(', ')],
             ].map(([term, value]) => (
-              <div key={term} className="border-t border-[var(--color-line)] pt-5">
-                <dt className="mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--color-subtle)]">{term}</dt>
-                <dd className="mt-3 leading-7 text-[var(--color-fg)]">{value}</dd>
+              <div key={term} className="border-t border-[var(--color-line)] pt-6">
+                <dt className="mono text-xs tracking-wide text-[var(--color-subtle)]">{term}</dt>
+                <dd className="mt-3 text-[var(--color-fg)]">{value}</dd>
               </div>
             ))}
           </dl>

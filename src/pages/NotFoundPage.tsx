@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FiArrowRight } from 'react-icons/fi'
+import { PiArrowRight } from 'react-icons/pi'
 import Button from '../components/ui/Button'
 import Seo from '../components/ui/Seo'
 import { HeroFallback } from '../components/three/HeroVisual'
@@ -17,9 +17,8 @@ export default function NotFoundPage() {
   return (
     <>
       <Seo title="Page not found | Qode27" description="The page you are looking for does not exist." canonicalPath={pathname} noindex />
-      <section className="relative overflow-hidden pb-24 pt-32 sm:pt-40">
-        <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
-        <div className="section-shell relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="relative overflow-hidden pb-24 pt-24">
+        <div className="section-shell relative grid pt-8 sm:pt-16 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="eyebrow">Error 404</p>
             <h1 className="display-lg mt-6">This page is not part of the system.</h1>
@@ -28,10 +27,10 @@ export default function NotFoundPage() {
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Button href="/">
-                Go to homepage <FiArrowRight aria-hidden="true" />
+                Go to homepage <PiArrowRight aria-hidden="true" />
               </Button>
               <Button href="/contact" variant="secondary">
-                Talk to Our Team
+                Talk to our team
               </Button>
             </div>
             <ul className="mt-12 flex flex-wrap gap-2">

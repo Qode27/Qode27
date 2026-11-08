@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { FiArrowRight, FiMessageCircle } from 'react-icons/fi'
+import { PiArrowRight, PiWhatsappLogo } from 'react-icons/pi'
 import { company } from '../../data/company'
 import { useScrolled } from '../../hooks/useScrolled'
 
@@ -19,10 +19,10 @@ export default function MobileActionBar() {
     >
       <div className="flex gap-2">
         <Link to="/contact" className="btn btn-primary btn-sm flex-1">
-          Discuss Your Project <FiArrowRight aria-hidden="true" />
+          Discuss your project <PiArrowRight aria-hidden="true" />
         </Link>
         <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm" aria-label="Message Qode27 on WhatsApp">
-          <FiMessageCircle aria-hidden="true" /> WhatsApp
+          <PiWhatsappLogo aria-hidden="true" /> WhatsApp
         </a>
       </div>
     </div>

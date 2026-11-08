@@ -25,7 +25,7 @@ export default function PositioningStatement() {
     <section className="section rule-top">
       <div className="section-shell">
         <p className="eyebrow">Our position</p>
-        <p ref={ref} className="display-md relative mt-8 max-w-5xl !font-medium !leading-[1.15]">
+        <p ref={ref} className="display-md relative mt-8 max-w-5xl !font-medium">
           {reduce
             ? statement
             : words.map((word, index) => <Word key={`${word}-${index}`} word={word} index={index} total={words.length} progress={scrollYProgress} />)}

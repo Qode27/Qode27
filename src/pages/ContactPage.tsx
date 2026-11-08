@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
-import { FiMail, FiMapPin, FiMessageCircle, FiPhone, FiPlay } from 'react-icons/fi'
+import { PiEnvelopeSimple, PiMapPin, PiWhatsappLogo, PiPhone, PiPlay } from 'react-icons/pi'
 import InquiryForm from '../components/contact/InquiryForm'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -21,16 +21,16 @@ export default function ContactPage({ mode = 'contact' }: { mode?: 'contact' | '
   const isDemo = mode === 'demo'
 
   const channels = [
-    { icon: FiMail, label: 'Email', value: company.email, href: company.emailHref },
-    { icon: FiPhone, label: 'Phone', value: company.phoneDisplay, href: company.phoneHref },
-    { icon: FiMessageCircle, label: 'WhatsApp', value: 'Message us on WhatsApp', href: company.whatsappHref },
-    { icon: FiMapPin, label: 'Location', value: company.location, href: company.mapsHref },
+    { icon: PiEnvelopeSimple, label: 'Email', value: company.email, href: company.emailHref },
+    { icon: PiPhone, label: 'Phone', value: company.phoneDisplay, href: company.phoneHref },
+    { icon: PiWhatsappLogo, label: 'WhatsApp', value: 'Message us on WhatsApp', href: company.whatsappHref },
+    { icon: PiMapPin, label: 'Location', value: company.location, href: company.mapsHref },
   ]
 
   return (
     <>
       <Seo
-        title={isDemo ? 'Request a Product Demo | Qode27' : 'Contact Qode27 | Discuss Your Software Project'}
+        title={isDemo ? 'Book a product demo | Qode27' : 'Contact Qode27 | Discuss Your Software Project'}
         description={
           isDemo
             ? 'Request a tailored walkthrough of a Qode27 product — hospital management, HRMS, inventory, logistics, CRM, and more.'
@@ -50,21 +50,21 @@ export default function ContactPage({ mode = 'contact' }: { mode?: 'contact' | '
       />
 
       <section className="pb-24">
-        <div className="section-shell grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+        <div className="section-shell grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <Reveal>
             <InquiryForm
               key={`${mode}-${matched}`}
               defaultInterest={matched}
               defaultRequirements={!matched && rawInterest ? `Interested in: ${rawInterest}\n\n` : ''}
               source={isDemo ? 'request-demo' : 'contact'}
-              submitLabel={isDemo ? 'Request a Product Demo' : 'Send Inquiry'}
+              submitLabel={isDemo ? 'Book a product demo' : 'Send inquiry'}
             />
           </Reveal>
 
           <aside className="space-y-10" aria-label="Other ways to reach us">
             <Reveal delay={0.06}>
-              <h2 className="mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--color-subtle)]">Direct contact</h2>
-              <ul className="mt-5 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
+              <h2 className="mono text-xs tracking-wide text-[var(--color-subtle)]">Direct contact</h2>
+              <ul className="mt-6 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
                 {channels.map((channel) => (
                   <li key={channel.label}>
                     <a
@@ -76,7 +76,7 @@ export default function ContactPage({ mode = 'contact' }: { mode?: 'contact' | '
                       <channel.icon aria-hidden="true" className="shrink-0 text-[var(--color-accent)]" />
                       <span>
                         <span className="block text-xs text-[var(--color-subtle)]">{channel.label}</span>
-                        <span className="block text-[0.95rem] text-white group-hover:underline group-hover:underline-offset-4">{channel.value}</span>
+                        <span className="block text-sm text-white group-hover:underline group-hover:underline-offset-4">{channel.value}</span>
                       </span>
                     </a>
                   </li>
@@ -85,14 +85,14 @@ export default function ContactPage({ mode = 'contact' }: { mode?: 'contact' | '
             </Reveal>
 
             <Reveal delay={0.1}>
-              <h2 className="mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--color-subtle)]">What happens next</h2>
-              <ol className="mt-5 space-y-5">
+              <h2 className="mono text-xs tracking-wide text-[var(--color-subtle)]">What happens next</h2>
+              <ol className="mt-6 space-y-6">
                 {nextSteps.map((step, index) => (
                   <li key={step.title} className="grid grid-cols-[1.75rem_1fr] gap-3">
                     <span className="mono text-sm text-[var(--color-accent)]">0{index + 1}</span>
                     <div>
                       <p className="font-medium text-white">{step.title}</p>
-                      <p className="mt-1 text-sm leading-6 text-[var(--color-muted)]">{step.text}</p>
+                      <p className="mt-1 text-sm text-[var(--color-muted)]">{step.text}</p>
                     </div>
                   </li>
                 ))}
@@ -101,9 +101,9 @@ export default function ContactPage({ mode = 'contact' }: { mode?: 'contact' | '
 
             <Reveal delay={0.14} className="surface-flat p-6">
               <p className="font-medium text-white">Prefer to explore first?</p>
-              <p className="mt-1 text-sm leading-6 text-[var(--color-muted)]">Every product has an interactive demo running in your browser with sample data.</p>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">Every product has an interactive demo running in your browser with sample data.</p>
               <Link to="/demo" className="link-arrow mt-4 text-sm">
-                <FiPlay aria-hidden="true" /> Browse demos
+                <PiPlay aria-hidden="true" /> Browse demos
               </Link>
             </Reveal>
           </aside>

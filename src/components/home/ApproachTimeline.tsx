@@ -11,15 +11,15 @@ export default function ApproachTimeline() {
 
   return (
     <section className="section section-raised rule-top">
-      <div className="section-shell grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="section-shell grid gap-16 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal>
             <p className="eyebrow">How we deliver</p>
-            <h2 className="display-md mt-5">A disciplined path from workflow to working software.</h2>
-            <p className="lede mt-5 max-w-md">The workflows that matter most reach users first. Then the system expands — deliberately, with your team involved at every step.</p>
+            <h2 className="display-md mt-6">A disciplined path from workflow to working software.</h2>
+            <p className="lede mt-6 max-w-md">The workflows that matter most reach users first. Then the system expands — deliberately, with your team involved at every step.</p>
           </Reveal>
           <Reveal delay={0.1} className="mt-10">
-            <p className="mono text-[0.7rem] uppercase tracking-[0.16em] text-[var(--color-subtle)]">Engineering stack</p>
+            <p className="mono text-xs tracking-wide text-[var(--color-subtle)]">Engineering stack</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {technologyStack.map((item) => (
                 <li key={item.name} className="chip">
@@ -31,7 +31,7 @@ export default function ApproachTimeline() {
           </Reveal>
         </div>
 
-        <ol ref={ref} className="relative pl-10 sm:pl-14">
+        <ol ref={ref} className="relative pl-10 sm:pl-16">
           <span aria-hidden="true" className="absolute bottom-2 left-[0.6rem] top-2 w-px bg-[var(--color-line-strong)] sm:left-[1.1rem]" />
           {!reduce ? (
             <Motion.span
@@ -41,7 +41,7 @@ export default function ApproachTimeline() {
             />
           ) : null}
           {deliveryPhases.map((phase, index) => (
-            <li key={phase.id} className="relative pb-14 last:pb-0">
+            <li key={phase.id} className="relative pb-16 last:pb-0">
               <span
                 aria-hidden="true"
                 className="absolute -left-10 top-1 flex h-5 w-5 items-center justify-center rounded-full border border-[var(--color-accent)] bg-[var(--color-bg)] sm:-left-14 sm:ml-[0.5rem]"
@@ -51,8 +51,8 @@ export default function ApproachTimeline() {
               <Reveal>
                 <p className="mono text-xs text-[var(--color-subtle)]">Phase 0{index + 1}</p>
                 <h3 className="display-sm mt-2">{phase.title}</h3>
-                <p className="mt-3 max-w-xl leading-7 text-[var(--color-muted)]">{phase.text}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <p className="mt-3 max-w-xl text-[var(--color-muted)]">{phase.text}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {phase.outputs.map((output) => (
                     <li key={output} className="chip">
                       {output}

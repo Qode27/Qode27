@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FiArrowUpRight, FiBookOpen } from 'react-icons/fi'
+import { PiArrowUpRight, PiBookOpen } from 'react-icons/pi'
 import Button from '../components/ui/Button'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
@@ -16,7 +16,7 @@ export default function InsightsPage() {
     <>
       <Seo
         title="Insights | Software Engineering, Automation & Industry Technology | Qode27"
-        description="Articles from Qode27 on software engineering, product design, business automation, and industry-specific technology."
+        description="Articles from Qode27 on software engineering, product design, business automation, and industry specific technology."
         canonicalPath="/insights"
         noindex={insights.length === 0}
       />
@@ -35,8 +35,8 @@ export default function InsightsPage() {
                 type="button"
                 aria-pressed={category === item.slug}
                 onClick={() => setCategory(item.slug)}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors ${
-                  category === item.slug ? 'border-transparent bg-white text-black' : 'border-[var(--color-line-strong)] text-[var(--color-muted)] hover:text-white'
+                className={`shrink-0 rounded-lg px-3 py-2 text-sm transition-colors duration-300 ${
+                  category === item.slug ? 'bg-white text-black' : 'bg-[var(--color-surface)] text-[var(--color-muted)] hover:text-white'
                 }`}
               >
                 {item.name}
@@ -48,17 +48,17 @@ export default function InsightsPage() {
             <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {visible.map((insight) => (
                 <li key={insight.slug}>
-                  <Link to={`/insights/${insight.slug}`} className="surface surface-interactive group flex h-full flex-col p-7">
-                    <p className="mono text-[0.68rem] uppercase tracking-[0.16em] text-[var(--color-accent)]">
+                  <Link to={`/insights/${insight.slug}`} className="surface surface-interactive group flex h-full flex-col p-8">
+                    <p className="mono text-xs tracking-wide text-[var(--color-accent)]">
                       {insightCategories.find((item) => item.slug === insight.category)?.name}
                     </p>
-                    <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em]">{insight.title}</h2>
-                    <p className="mt-3 flex-1 leading-7 text-[var(--color-muted)]">{insight.excerpt}</p>
+                    <h2 className="mt-4 text-xl font-semibold tracking-tight">{insight.title}</h2>
+                    <p className="mt-3 flex-1 text-[var(--color-muted)]">{insight.excerpt}</p>
                     <p className="mt-6 flex items-center justify-between text-sm text-[var(--color-subtle)]">
                       <span>
                         {new Date(insight.publishedAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })} · {insight.readingMinutes} min read
                       </span>
-                      <FiArrowUpRight aria-hidden="true" className="group-hover:text-white" />
+                      <PiArrowUpRight aria-hidden="true" className="group-hover:text-white" />
                     </p>
                   </Link>
                 </li>
@@ -66,23 +66,23 @@ export default function InsightsPage() {
             </ul>
           ) : (
             <Reveal className="mt-10">
-              <div className="grid gap-10 rounded-[1.5rem] border border-dashed border-[var(--color-line-strong)] p-8 sm:p-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+              <div className="grid gap-10 rounded-3xl bg-[var(--color-surface)] p-8 sm:p-12 lg:grid-cols-[1fr_1fr] lg:items-center">
                 <div>
-                  <FiBookOpen aria-hidden="true" className="h-7 w-7 text-[var(--color-accent)]" />
+                  <PiBookOpen aria-hidden="true" className="h-7 w-7 text-[var(--color-accent)]" />
                   <h2 className="display-sm mt-6">{activeCategory ? `No ${activeCategory.name.toLowerCase()} articles yet.` : 'The first articles are in preparation.'}</h2>
-                  <p className="mt-3 max-w-md leading-7 text-[var(--color-muted)]">
+                  <p className="mt-3 max-w-md text-[var(--color-muted)]">
                     We have not published articles here yet. In the meantime, the fastest way to see how we think is to open one of our products — or ask us directly.
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <Button href="/products">Explore Our Products</Button>
+                    <Button href="/products">Explore our products</Button>
                     <Button href="/contact" variant="secondary">
-                      Talk to Our Team
+                      Talk to our team
                     </Button>
                   </div>
                 </div>
                 <ul className="grid gap-3">
                   {insightCategories.map((item) => (
-                    <li key={item.slug} className="rounded-xl border border-[var(--color-line)] p-5">
+                    <li key={item.slug} className="rounded-xl bg-[var(--color-surface-2)] p-6">
                       <p className="font-medium text-white">{item.name}</p>
                       <p className="mt-1 text-sm text-[var(--color-muted)]">{item.description}</p>
                     </li>

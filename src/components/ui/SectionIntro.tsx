@@ -16,8 +16,8 @@ export default function SectionIntro({ eyebrow, title, text, align = 'left', siz
   return (
     <Reveal className={`${centered ? 'mx-auto text-center' : ''} max-w-3xl ${className}`.trim()}>
       <p className={`eyebrow ${centered ? 'eyebrow--plain' : ''}`}>{eyebrow}</p>
-      <h2 className={`${size === 'lg' ? 'display-lg' : 'display-md'} mt-5`}>{title}</h2>
-      {text ? <p className={`lede mt-5 ${centered ? 'mx-auto' : ''} max-w-2xl`}>{text}</p> : null}
+      <h2 className={`${size === 'lg' ? 'display-lg' : 'display-md'} mt-6`}>{title}</h2>
+      {text ? <p className={`lede mt-6 ${centered ? 'mx-auto' : ''} max-w-2xl`}>{text}</p> : null}
       {actions ? <div className={`mt-8 flex flex-wrap gap-3 ${centered ? 'justify-center' : ''}`}>{actions}</div> : null}
     </Reveal>
   )

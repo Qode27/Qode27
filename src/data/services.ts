@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons'
-import { FiCloud, FiCode, FiGitMerge, FiLayers, FiMonitor, FiPenTool } from 'react-icons/fi'
+import { PiCloud, PiCode, PiGitMerge, PiStack, PiMonitor, PiPenNib } from 'react-icons/pi'
 
 export type ServiceVisual = 'architecture' | 'browser' | 'platform' | 'automation' | 'design' | 'infrastructure'
 
@@ -27,24 +27,24 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'custom-software',
-    icon: FiCode,
+    icon: PiCode,
     name: 'Custom Software Development',
     shortName: 'Custom Software',
     outcome: 'Software shaped around the way your business already operates.',
     summary:
-      'For operations too specific for off-the-shelf products. We design and build business systems around your approvals, data, roles, and reporting.',
+      'For operations too specific for off the shelf products. We design and build business systems around your approvals, data, roles, and reporting.',
     heroTitle: 'Software built around your operating model — not the other way around.',
     heroText:
       'When rigid products force your team into workarounds, we design a system around how work actually moves: who approves, what gets recorded, and what leadership needs to see.',
     visual: 'architecture',
     problems: [
-      { title: 'Off-the-shelf fit is poor', text: 'Generic products force teams to bend processes, maintain parallel spreadsheets, and accept missing steps.' },
+      { title: 'Off the shelf fit is poor', text: 'Generic products force teams to bend processes, maintain parallel spreadsheets, and accept missing steps.' },
       { title: 'Operational data is scattered', text: 'Records live across calls, chats, paper, and disconnected tools, so no one trusts a single number.' },
-      { title: 'Ownership is unclear', text: 'Without a system of record, approvals stall and accountability depends on follow-up rather than structure.' },
+      { title: 'Ownership is unclear', text: 'Without a system of record, approvals stall and accountability depends on follow up rather than structure.' },
     ],
     capabilities: [
-      { title: 'Workflow-first system design', text: 'Roles, approvals, states, and exceptions mapped before a line of code is written.' },
-      { title: 'Role-based access', text: 'Each user sees the screens and actions relevant to their responsibility.' },
+      { title: 'Workflow first system design', text: 'Roles, approvals, states, and exceptions mapped before a line of code is written.' },
+      { title: 'Role based access', text: 'Each user sees the screens and actions relevant to their responsibility.' },
       { title: 'Operational dashboards', text: 'Reporting designed around the decisions leadership actually makes.' },
       { title: 'Modular architecture', text: 'A foundation that accepts new modules, users, and locations without a rebuild.' },
       { title: 'Data migration', text: 'Structured movement of existing records from spreadsheets and legacy tools.' },
@@ -59,14 +59,14 @@ export const services: Service[] = [
       'Onboarding support for your team',
     ],
     useCases: [
-      'Replacing a spreadsheet-driven operation with a single system of record',
+      'Replacing a spreadsheet driven operation with a single system of record',
       'Building an internal tool for a process no product covers well',
       'Unifying several departmental tools into one operating layer',
-      'Extending one of our product foundations with business-specific modules',
+      'Extending one of our product foundations with business specific modules',
     ],
     methodology: [
       { title: 'Workflow discovery', text: 'Sessions with the people who do the work, not only the people who sponsor it.' },
-      { title: 'Phased scope', text: 'The highest-friction workflows are delivered first, then the system expands.' },
+      { title: 'Phased scope', text: 'The highest friction workflows are delivered first, then the system expands.' },
       { title: 'Milestone reviews', text: 'Working software reviewed with your team at every milestone.' },
       { title: 'Adoption support', text: 'Rollout planned around how your team will learn and use the system.' },
     ],
@@ -74,12 +74,12 @@ export const services: Service[] = [
       {
         question: 'When is custom software the right choice over an existing product?',
         answer:
-          'When your process is a competitive advantage or simply too specific for generic tools — for example, unusual approval chains, industry-specific records, or reporting that products cannot produce. If one of our products fits closely, we will recommend starting there and extending it.',
+          'When your process is a competitive advantage or simply too specific for generic tools — for example, unusual approval chains, industry specific records, or reporting that products cannot produce. If one of our products fits closely, we will recommend starting there and extending it.',
       },
       {
         question: 'Can you start from one of your existing products?',
         answer:
-          'Yes. Our product foundations — such as hospital management, inventory, logistics, or HRMS — can be extended with business-specific modules, which often shortens delivery.',
+          'Yes. Our product foundations — such as hospital management, inventory, logistics, or HRMS — can be extended with business specific modules, which often shortens delivery.',
       },
       {
         question: 'How do you scope a custom project?',
@@ -90,36 +90,36 @@ export const services: Service[] = [
     relatedProducts: ['healthcare-management', 'inventory-management', 'hrms'],
     seoTitle: 'Custom Software Development | Qode27',
     seoDescription:
-      'Custom business software designed around your workflows, approvals, and reporting. Qode27 builds production systems for operations that off-the-shelf products do not fit.',
+      'Custom business software designed around your workflows, approvals, and reporting. Qode27 builds production systems for operations that off the shelf products do not fit.',
   },
   {
     slug: 'web-applications',
-    icon: FiMonitor,
+    icon: PiMonitor,
     name: 'Web Application Development',
     shortName: 'Web Applications',
-    outcome: 'Fast, reliable browser-based systems your whole team can use from day one.',
+    outcome: 'Fast, reliable browser based systems your whole team can use from day one.',
     summary:
-      'Production web applications — operational dashboards, portals, and internal tools — engineered for clarity, speed, and long-term maintainability.',
+      'Production web applications — operational dashboards, portals, and internal tools — engineered for clarity, speed, and long term maintainability.',
     heroTitle: 'Web applications engineered for daily operational use.',
     heroText:
-      'Browser-based software means no installation, instant updates, and access from any office or device. We build web applications that stay fast and understandable as data and users grow.',
+      'Browser based software means no installation, instant updates, and access from any office or device. We build web applications that stay fast and understandable as data and users grow.',
     visual: 'browser',
     problems: [
-      { title: 'Legacy tools slow teams down', text: 'Desktop-only or outdated systems make access, updates, and collaboration difficult.' },
+      { title: 'Legacy tools slow teams down', text: 'Desktop only or outdated systems make access, updates, and collaboration difficult.' },
       { title: 'Interfaces nobody wants to use', text: 'Cluttered screens lead to workarounds and inconsistent data entry.' },
       { title: 'Performance degrades with growth', text: 'Systems that were fine at launch become slow as records and users increase.' },
     ],
     capabilities: [
       { title: 'Operational dashboards', text: 'Live views of the activity and exceptions that need attention.' },
-      { title: 'Customer and partner portals', text: 'Secure, role-scoped access for people outside your organization.' },
-      { title: 'Internal tools', text: 'Purpose-built screens for data entry, review, and approval.' },
-      { title: 'Responsive interfaces', text: 'Layouts designed for desktop operations and on-the-go mobile access.' },
+      { title: 'Customer and partner portals', text: 'Secure, role scoped access for people outside your organization.' },
+      { title: 'Internal tools', text: 'Purpose built screens for data entry, review, and approval.' },
+      { title: 'Responsive interfaces', text: 'Layouts designed for desktop operations and on the go mobile access.' },
       { title: 'Search, filters, and exports', text: 'Finding and sharing records without manual compilation.' },
-      { title: 'API-ready backends', text: 'Services structured to connect with other systems when needed.' },
+      { title: 'API ready backends', text: 'Services structured to connect with other systems when needed.' },
     ],
     deliverables: [
       'Responsive web application',
-      'Component-based interface system',
+      'Component based interface system',
       'Backend services and database',
       'Authentication and role management',
       'Deployment pipeline',
@@ -127,12 +127,12 @@ export const services: Service[] = [
     ],
     useCases: [
       'Operations control dashboards',
-      'Client-facing portals for status and records',
+      'Client facing portals for status and records',
       'Internal approval and review tools',
-      'Replacing desktop-only legacy software',
+      'Replacing desktop only legacy software',
     ],
     methodology: [
-      { title: 'Interface-first planning', text: 'Key screens are prototyped and validated before development begins.' },
+      { title: 'Interface first planning', text: 'Key screens are prototyped and validated before development begins.' },
       { title: 'Component systems', text: 'Consistent, reusable interface components keep the product coherent.' },
       { title: 'Performance budgets', text: 'Pages are built to stay responsive as data volumes grow.' },
       { title: 'Automated delivery', text: 'CI/CD pipelines make releases routine rather than risky.' },
@@ -155,15 +155,15 @@ export const services: Service[] = [
   },
   {
     slug: 'saas-development',
-    icon: FiLayers,
+    icon: PiStack,
     name: 'SaaS Product Development',
     shortName: 'SaaS Products',
-    outcome: 'Multi-tenant products designed to be sold, onboarded, and expanded.',
+    outcome: 'Multitenant products designed to be sold, onboarded, and expanded.',
     summary:
-      'We design and engineer software-as-a-service platforms — the same discipline behind our own vertical products — from data model to subscription-ready architecture.',
+      'We design and engineer software as a service platforms — the same discipline behind our own vertical products — from data model to subscription ready architecture.',
     heroTitle: 'SaaS platforms engineered by a team that builds its own.',
     heroText:
-      'Qode27 develops its own industry platforms. We bring the same approach to your product: a modular foundation, tenant-aware data, and a path from first customers to many.',
+      'Qode27 develops its own industry platforms. We bring the same approach to your product: a modular foundation, tenant aware data, and a path from first customers to many.',
     visual: 'platform',
     problems: [
       { title: 'Prototype architecture', text: 'Early products often cannot separate customer data, roles, or configuration cleanly.' },
@@ -171,16 +171,16 @@ export const services: Service[] = [
       { title: 'Onboarding is manual', text: 'Setting up new customers takes engineering time instead of a guided process.' },
     ],
     capabilities: [
-      { title: 'Multi-tenant architecture', text: 'Customer data separated and secured within a shared platform.' },
+      { title: 'Multitenant architecture', text: 'Customer data separated and secured within a shared platform.' },
       { title: 'Modular product design', text: 'Core platform plus modules that can be enabled per customer.' },
       { title: 'Configuration over customization', text: 'Workflows, fields, and roles adjustable without code changes.' },
-      { title: 'Subscription-ready foundations', text: 'Account, plan, and access structures ready for commercial models you define.' },
+      { title: 'Subscription ready foundations', text: 'Account, plan, and access structures ready for commercial models you define.' },
       { title: 'Admin and support tooling', text: 'Internal consoles for onboarding, configuration, and support.' },
       { title: 'Product iteration', text: 'Release processes that let the product evolve with customer feedback.' },
     ],
     deliverables: [
       'Product architecture and data model',
-      'Multi-tenant application',
+      'Multitenant application',
       'Tenant administration console',
       'Module and configuration framework',
       'Release and deployment pipeline',
@@ -189,46 +189,46 @@ export const services: Service[] = [
     useCases: [
       'Turning an internal tool into a product for other businesses',
       'Building a vertical SaaS product for a specific industry',
-      'Re-architecting an early product for multiple customers',
+      'Re architecting an early product for multiple customers',
     ],
     methodology: [
       { title: 'Product framing', text: 'Define the core users, the first valuable workflow, and what stays configurable.' },
       { title: 'Foundation first', text: 'Tenancy, roles, and data boundaries are built correctly from the start.' },
-      { title: 'Module expansion', text: 'New capabilities ship as modules rather than one-off changes.' },
-      { title: 'Continuous release', text: 'Frequent, low-risk releases backed by automated delivery.' },
+      { title: 'Module expansion', text: 'New capabilities ship as modules rather than one off changes.' },
+      { title: 'Continuous release', text: 'Frequent, low risk releases backed by automated delivery.' },
     ],
     faqs: [
       {
         question: 'Do you build SaaS products for other companies, or only your own?',
         answer:
-          'Both. Our own vertical platforms are built on the same practices we apply to client SaaS products: modular architecture, tenant-aware data, and configuration-driven workflows.',
+          'Both. Our own vertical platforms are built on the same practices we apply to client SaaS products: modular architecture, tenant aware data, and configuration driven workflows.',
       },
       {
         question: 'Can you handle subscription and billing logic?',
         answer:
-          'We build the account, plan, and access structures a subscription product needs. Payment-provider integration is scoped per project based on the provider you choose.',
+          'We build the account, plan, and access structures a subscription product needs. Payment provider integration is scoped per project based on the provider you choose.',
       },
     ],
     relatedProducts: ['hrms', 'crm-sales', 'accounting-firm'],
     seoTitle: 'SaaS Product Development | Qode27',
     seoDescription:
-      'SaaS development with multi-tenant architecture, modular product design, and configuration-driven workflows. Qode27 builds SaaS platforms for itself and for clients.',
+      'SaaS development with multitenant architecture, modular product design, and configuration driven workflows. Qode27 builds SaaS platforms for itself and for clients.',
   },
   {
     slug: 'business-automation',
-    icon: FiGitMerge,
+    icon: PiGitMerge,
     name: 'Business Process Automation',
     shortName: 'Process Automation',
     outcome: 'Less manual coordination, fewer errors, and clearer accountability.',
     summary:
-      'We replace manual handoffs — calls, chats, paper, and re-keyed spreadsheets — with structured digital workflows, rules, and notifications.',
+      'We replace manual handoffs — calls, chats, paper, and re keyed spreadsheets — with structured digital workflows, rules, and notifications.',
     heroTitle: 'Replace manual coordination with structured, automated workflows.',
     heroText:
-      'Most operational friction sits between steps: waiting for approval, re-entering data, chasing status. We digitize those handoffs so work moves without constant follow-up.',
+      'Most operational friction sits between steps: waiting for approval, re entering data, chasing status. We digitize those handoffs so work moves without constant follow up.',
     visual: 'automation',
     problems: [
       { title: 'Work stalls between people', text: 'Approvals and handoffs depend on someone remembering to follow up.' },
-      { title: 'The same data is entered twice', text: 'Teams re-key information between sheets and tools, introducing errors.' },
+      { title: 'The same data is entered twice', text: 'Teams re key information between sheets and tools, introducing errors.' },
       { title: 'Status is invisible', text: 'Managers learn about delays only after they have already become problems.' },
     ],
     capabilities: [
@@ -237,10 +237,10 @@ export const services: Service[] = [
       { title: 'Rules and validations', text: 'Business rules applied automatically to prevent incomplete or inconsistent records.' },
       { title: 'Notifications', text: 'The right people informed when action is required.' },
       { title: 'Document and report generation', text: 'Invoices, summaries, and exports produced from system data.' },
-      { title: 'System integration', text: 'Connections between tools so data flows without re-entry, scoped per project.' },
+      { title: 'System integration', text: 'Connections between tools so data flows without re entry, scoped per project.' },
     ],
     deliverables: [
-      'Current-state process map',
+      'Current state process map',
       'Automated workflow design',
       'Workflow application or module',
       'Approval and notification rules',
@@ -250,7 +250,7 @@ export const services: Service[] = [
     useCases: [
       'Purchase and expense approvals',
       'Job, dispatch, or shipment status tracking',
-      'Fee, invoice, and collection follow-up',
+      'Fee, invoice, and collection follow up',
       'Attendance, leave, and HR requests',
     ],
     methodology: [
@@ -277,7 +277,7 @@ export const services: Service[] = [
   },
   {
     slug: 'product-design',
-    icon: FiPenTool,
+    icon: PiPenNib,
     name: 'UI/UX and Product Design',
     shortName: 'Product Design',
     outcome: 'Interfaces your team understands without a training manual.',
@@ -304,9 +304,9 @@ export const services: Service[] = [
       'Role and task maps',
       'Information architecture',
       'Interactive prototypes',
-      'High-fidelity interface designs',
+      'High fidelity interface designs',
       'Component library and tokens',
-      'Developer-ready specifications',
+      'Developer ready specifications',
     ],
     useCases: [
       'Designing a new business application before development',
@@ -322,11 +322,11 @@ export const services: Service[] = [
     faqs: [
       {
         question: 'Can you design for a product another team will build?',
-        answer: 'Yes. We deliver developer-ready specifications and component libraries that any engineering team can implement.',
+        answer: 'Yes. We deliver developer ready specifications and component libraries that any engineering team can implement.',
       },
       {
         question: 'Do you redesign existing software?',
-        answer: 'Yes. We review the current product, identify the highest-impact problems, and propose a phased redesign.',
+        answer: 'Yes. We review the current product, identify the highest impact problems, and propose a phased redesign.',
       },
     ],
     relatedProducts: ['healthcare-management', 'coaching-management', 'retail-takeaway'],
@@ -336,7 +336,7 @@ export const services: Service[] = [
   },
   {
     slug: 'cloud-backend',
-    icon: FiCloud,
+    icon: PiCloud,
     name: 'Cloud and Backend Engineering',
     shortName: 'Cloud & Backend',
     outcome: 'Reliable data, services, and infrastructure underneath your software.',
@@ -354,7 +354,7 @@ export const services: Service[] = [
     capabilities: [
       { title: 'Data modelling', text: 'Relational models in PostgreSQL designed for correctness and reporting.' },
       { title: 'Application services', text: 'Node.js services with clear boundaries and APIs.' },
-      { title: 'Authentication and access', text: 'Secure sign-in and role-based authorization.' },
+      { title: 'Authentication and access', text: 'Secure sign in and role based authorization.' },
       { title: 'Cloud deployment', text: 'Hosting configured for the availability your operations need.' },
       { title: 'CI/CD pipelines', text: 'Automated build, test, and release processes.' },
       { title: 'Integrations and APIs', text: 'Interfaces for connecting with other systems, scoped per project.' },
@@ -375,7 +375,7 @@ export const services: Service[] = [
     methodology: [
       { title: 'Model the domain', text: 'Start from business entities and rules, not tables.' },
       { title: 'Automate delivery', text: 'Every change flows through the same tested pipeline.' },
-      { title: 'Secure by default', text: 'Credentials in environment configuration, least-privilege access.' },
+      { title: 'Secure by default', text: 'Credentials in environment configuration, least privilege access.' },
       { title: 'Plan for growth', text: 'Capacity and data growth considered from the first release.' },
     ],
     faqs: [

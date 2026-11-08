@@ -18,7 +18,7 @@ const challenges = [
   },
   {
     title: 'Numbers nobody fully trusts',
-    text: 'The same data is re-entered across sheets and tools. Stock, billing, and activity figures drift apart.',
+    text: 'The same data is entered again across sheets and tools. Stock, billing, and activity figures drift apart.',
   },
   {
     title: 'Leadership sees too late',
@@ -33,7 +33,7 @@ function Fragment({ label, x, y, progress }: { label: string; x: number; y: numb
   return (
     <Motion.div
       style={{ x: tx, y: ty, opacity }}
-      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm text-[var(--color-muted)]"
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-[var(--color-surface-2)] px-4 py-2 text-sm text-[var(--color-muted)]"
     >
       {label}
     </Motion.div>
@@ -53,7 +53,7 @@ export default function ChallengesSection() {
         <div>
           <Reveal>
             <p className="eyebrow">The challenge</p>
-            <h2 className="display-md mt-5">Operations rarely break in one place. They fray at every handoff.</h2>
+            <h2 className="display-md mt-6">Operations rarely break in one place. They fray at every handoff.</h2>
           </Reveal>
           <ol className="mt-12 space-y-8">
             {challenges.map((item, index) => (
@@ -61,8 +61,8 @@ export default function ChallengesSection() {
                 <Reveal delay={index * 0.06} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-[var(--color-line)] pt-6">
                   <span className="mono text-sm text-[var(--color-subtle)]">0{index + 1}</span>
                   <div>
-                    <h3 className="text-lg font-semibold tracking-[-0.015em]">{item.title}</h3>
-                    <p className="mt-2 leading-7 text-[var(--color-muted)]">{item.text}</p>
+                    <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
+                    <p className="mt-2 text-[var(--color-muted)]">{item.text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -71,17 +71,17 @@ export default function ChallengesSection() {
         </div>
 
         <div ref={ref} className="relative h-[24rem] overflow-hidden sm:h-[30rem]" role="img" aria-label="Scattered tools — spreadsheets, messaging, paper registers, separate billing — converging into one Qode27 system">
-          <div aria-hidden="true" className="absolute inset-0 rounded-[2rem] border border-[var(--color-line)] bg-[radial-gradient(60%_60%_at_50%_50%,rgba(76,141,255,0.12),transparent)]" />
+          <div aria-hidden="true" className="absolute inset-0 rounded-4xl bg-[var(--color-surface)]" />
           <div aria-hidden="true" className="absolute inset-0 scale-[0.6] sm:scale-100">
             {reduce
               ? null
               : fragments.map((fragment) => <Fragment key={fragment.label} {...fragment} progress={scrollYProgress} />)}
             <Motion.div
               style={reduce ? undefined : { scale: coreScale, opacity: coreOpacity }}
-              className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-[1.5rem] border border-[var(--color-accent)]/40 bg-[var(--color-surface-2)] px-8 py-6 shadow-[0_0_80px_-10px_rgba(76,141,255,0.5)]"
+              className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-3xl bg-[var(--color-surface-2)] px-8 py-6 shadow-[0_0_80px_-10px_rgba(88,142,228,0.5)]"
             >
               <BrandGlyph className="h-10 w-10" />
-              <span className="mono text-[0.7rem] uppercase tracking-[0.18em] text-white">One operating system</span>
+              <span className="mono text-xs tracking-wide text-white">One operating system</span>
             </Motion.div>
           </div>
         </div>

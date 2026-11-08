@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { FiArrowRight, FiArrowUpRight, FiCheck } from 'react-icons/fi'
+import { PiArrowRight, PiArrowUpRight, PiCheck } from 'react-icons/pi'
 import Button from '../components/ui/Button'
 import CtaSection from '../components/ui/CtaSection'
 import FaqList from '../components/ui/FaqList'
@@ -50,7 +50,7 @@ export default function ServiceDetailPage() {
         actions={
           <>
             <Button href={contactHref}>
-              Discuss Your Requirements <FiArrowRight aria-hidden="true" />
+              Discuss your requirements <PiArrowRight aria-hidden="true" />
             </Button>
             <Button href="#capabilities" variant="secondary">
               See capabilities
@@ -65,17 +65,17 @@ export default function ServiceDetailPage() {
         <div className="section-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
             <p className="eyebrow">Problems addressed</p>
-            <h2 className="display-md mt-5">What this solves.</h2>
+            <h2 className="display-md mt-6">What this solves.</h2>
           </Reveal>
-          <ol className="grid gap-px overflow-hidden rounded-[1.25rem] border border-black/10 bg-black/10">
+          <ol className="grid gap-3">
             {service.problems.map((problem, index) => (
-              <li key={problem.title} className="bg-[var(--color-paper)] p-7">
+              <li key={problem.title} className="rounded-2xl bg-[var(--color-surface-2)] p-8">
                 <Reveal delay={index * 0.05}>
-                  <div className="flex items-baseline gap-5">
+                  <div className="flex items-baseline gap-6">
                     <span className="mono text-sm text-[var(--color-ink-muted)]">0{index + 1}</span>
                     <div>
-                      <h3 className="text-xl font-semibold tracking-[-0.02em]">{problem.title}</h3>
-                      <p className="mt-2 leading-7 text-[var(--color-ink-muted)]">{problem.text}</p>
+                      <h3 className="text-xl font-semibold tracking-tight">{problem.title}</h3>
+                      <p className="mt-2 text-[var(--color-ink-muted)]">{problem.text}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -89,12 +89,12 @@ export default function ServiceDetailPage() {
       <section id="capabilities" className="section">
         <div className="section-shell">
           <SectionIntro eyebrow="Solutions and capabilities" title="What we bring to the work." />
-          <div className="mt-14 grid gap-x-12 gap-y-0 md:grid-cols-2">
+          <div className="mt-16 grid gap-x-12 gap-y-0 md:grid-cols-2">
             {service.capabilities.map((capability, index) => (
               <Reveal key={capability.title} delay={(index % 2) * 0.05}>
-                <div className="border-t border-[var(--color-line)] py-7">
-                  <h3 className="text-lg font-semibold tracking-[-0.015em]">{capability.title}</h3>
-                  <p className="mt-2 leading-7 text-[var(--color-muted)]">{capability.text}</p>
+                <div className="border-t border-[var(--color-line)] py-8">
+                  <h3 className="text-lg font-semibold tracking-tight">{capability.title}</h3>
+                  <p className="mt-2 text-[var(--color-muted)]">{capability.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -106,7 +106,7 @@ export default function ServiceDetailPage() {
       <section className="section section-raised rule-top">
         <div className="section-shell">
           <SectionIntro eyebrow="Methodology" title="How the work is run." />
-          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.methodology.map((step, index) => (
               <li key={step.title}>
                 <Reveal delay={index * 0.06} className="relative h-full">
@@ -115,8 +115,8 @@ export default function ServiceDetailPage() {
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-accent)] text-xs mono">{index + 1}</span>
                       {index < service.methodology.length - 1 ? <span aria-hidden="true" className="hidden h-px flex-1 bg-[var(--color-line-strong)] lg:block" /> : null}
                     </div>
-                    <h3 className="mt-6 text-lg font-semibold tracking-[-0.015em]">{step.title}</h3>
-                    <p className="mt-2 text-[0.94rem] leading-7 text-[var(--color-muted)]">{step.text}</p>
+                    <h3 className="mt-6 text-lg font-semibold tracking-tight">{step.title}</h3>
+                    <p className="mt-2 text-sm text-[var(--color-muted)]">{step.text}</p>
                   </div>
                 </Reveal>
               </li>
@@ -134,7 +134,7 @@ export default function ServiceDetailPage() {
             <ul className="mt-8 grid gap-3">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[var(--color-muted)]">
-                  <FiCheck aria-hidden="true" className="mt-1 shrink-0 text-[var(--color-accent)]" />
+                  <PiCheck aria-hidden="true" className="mt-1 shrink-0 text-[var(--color-accent)]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -159,17 +159,17 @@ export default function ServiceDetailPage() {
         <section className="section-tight rule-top">
           <div className="section-shell">
             <p className="eyebrow">Related products</p>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            <ul className="mt-8 grid gap-4 md:grid-cols-2 md:[&>*:first-child]:col-span-2">
               {related.map((product) => (
                 <li key={product.slug}>
                   <Link to={productHref(product.slug)} className="surface surface-interactive group flex h-full items-start justify-between gap-4 p-6">
                     <div>
-                      <p className="mono text-[0.68rem] uppercase tracking-[0.16em]" style={{ color: product.accent }}>
+                      <p className="mono text-xs tracking-wide" style={{ color: product.accent }}>
                         {product.category}
                       </p>
                       <h3 className="mt-2 font-semibold">{product.name}</h3>
                     </div>
-                    <FiArrowUpRight aria-hidden="true" className="shrink-0 text-[var(--color-subtle)] group-hover:text-white" />
+                    <PiArrowUpRight aria-hidden="true" className="shrink-0 text-[var(--color-subtle)] group-hover:text-white" />
                   </Link>
                 </li>
               ))}
@@ -180,12 +180,12 @@ export default function ServiceDetailPage() {
 
       {/* FAQ */}
       <section className="section rule-top">
-        <div className="section-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="section-shell grid gap-12">
           <Reveal>
             <p className="eyebrow">FAQ</p>
-            <h2 className="display-md mt-5">Common questions.</h2>
+            <h2 className="display-md mt-6">Common questions.</h2>
             <Link to={`/services/${next.slug}`} className="link-arrow mt-10 text-[var(--color-muted)]">
-              Next: {next.name} <FiArrowRight aria-hidden="true" />
+              Next: {next.name} <PiArrowRight aria-hidden="true" />
             </Link>
           </Reveal>
           <FaqList items={service.faqs} />
@@ -195,7 +195,7 @@ export default function ServiceDetailPage() {
       <CtaSection
         eyebrow={service.shortName}
         title="Tell us what you need to build."
-        primary={{ label: 'Discuss Your Requirements', href: contactHref }}
+        primary={{ label: 'Discuss your requirements', href: contactHref }}
         secondary={{ label: 'All services', href: '/services' }}
       />
     </>

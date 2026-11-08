@@ -17,7 +17,7 @@ export const navGroups: NavGroup[] = [
     id: 'services',
     label: 'Services',
     href: '/services',
-    intro: { title: 'Services', text: 'Engineering and design capabilities for business-critical software.' },
+    intro: { title: 'Services', text: 'Engineering and design capabilities for software your business depends on.' },
     links: services.map((service) => ({ label: service.name, href: `/services/${service.slug}`, description: service.outcome })),
     footerLinks: [{ label: 'All services', href: '/services' }],
   },

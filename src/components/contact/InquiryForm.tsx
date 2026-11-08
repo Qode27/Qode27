@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { FiAlertCircle, FiArrowRight, FiCheckCircle, FiMail } from 'react-icons/fi'
+import { PiWarningCircle, PiArrowRight, PiCheckCircle, PiEnvelopeSimple } from 'react-icons/pi'
 import { company } from '../../data/company'
 import { buildInquiryMailto, submitInquiry, type InquiryPayload } from '../../lib/inquiry'
 import { interestOptions, OTHER_INTEREST } from '../../lib/interests'
@@ -90,9 +90,9 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
   if (status === 'sent') {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="surface p-8 outline-none sm:p-10">
-        <FiCheckCircle aria-hidden="true" className="h-8 w-8 text-emerald-400" />
+        <PiCheckCircle aria-hidden="true" className="h-8 w-8 text-emerald-400" />
         <h2 className="display-sm mt-6">Thank you — your inquiry has been sent.</h2>
-        <p className="mt-3 leading-7 text-[var(--color-muted)]">
+        <p className="mt-3 text-[var(--color-muted)]">
           Our team will review your requirements and reply to <span className="text-white">{payload.email}</span>. If anything is urgent, you can also reach us at{' '}
           <a className="underline underline-offset-4" href={company.phoneHref}>
             {company.phoneDisplay}
@@ -100,7 +100,7 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
           .
         </p>
         <Link to="/products" className="link-arrow mt-8">
-          Explore our products while you wait <FiArrowRight aria-hidden="true" />
+          Explore our products while you wait <PiArrowRight aria-hidden="true" />
         </Link>
       </div>
     )
@@ -127,7 +127,7 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
         <span className="sr-only">with an asterisk</span> are required.
       </p>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-name`} className="field-label">
             Full name <span aria-hidden="true">*</span>
@@ -190,7 +190,7 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
         </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <label htmlFor={`${id}-requirements`} className="field-label">
           Project requirements <span aria-hidden="true">*</span>
         </label>
@@ -213,7 +213,7 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
       </div>
 
       <div className="mt-6">
-        <label className="flex items-start gap-3 text-sm leading-6 text-[var(--color-muted)]">
+        <label className="flex items-start gap-3 text-sm text-[var(--color-muted)]">
           <input
             {...fieldProps('consent')}
             type="checkbox"
@@ -237,19 +237,19 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className={`mt-6 rounded-xl border p-5 outline-none ${status === 'error' ? 'border-red-400/40 bg-red-500/[0.06]' : 'border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)]'}`}
+          className={`mt-6 rounded-xl border p-6 outline-none ${status === 'error' ? 'border-red-400/40 bg-red-500/[0.06]' : 'border-[var(--color-accent)]/40 bg-[var(--color-accent-soft)]'}`}
         >
           <div className="flex items-start gap-3">
-            <FiAlertCircle aria-hidden="true" className={`mt-0.5 shrink-0 ${status === 'error' ? 'text-red-300' : 'text-[var(--color-accent)]'}`} />
+            <PiWarningCircle aria-hidden="true" className={`mt-0.5 shrink-0 ${status === 'error' ? 'text-red-300' : 'text-[var(--color-accent)]'}`} />
             <div>
               <p className="font-semibold text-white">{status === 'error' ? 'Your inquiry could not be sent.' : 'Online submission is not available right now.'}</p>
-              <p className="mt-1 text-sm leading-6 text-[var(--color-muted)]">
+              <p className="mt-1 text-sm text-[var(--color-muted)]">
                 {status === 'error'
                   ? 'Nothing was submitted. Please try again, or send the same details by email.'
-                  : 'Your details have not been sent yet. Use the button below to open your email app with everything pre-filled, then press send.'}
+                  : 'Your details have not been sent yet. Use the button below to open your email app with everything prefilled, then press send.'}
               </p>
               <a href={buildInquiryMailto(payload)} className="btn btn-primary btn-sm mt-4">
-                <FiMail aria-hidden="true" /> Send by email instead
+                <PiEnvelopeSimple aria-hidden="true" /> Send by email instead
               </a>
             </div>
           </div>
@@ -258,9 +258,9 @@ export default function InquiryForm({ defaultInterest = '', defaultRequirements 
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button type="submit" className="btn btn-accent" disabled={status === 'submitting'}>
-          {status === 'submitting' ? 'Sending…' : submitLabel} {status === 'submitting' ? null : <FiArrowRight aria-hidden="true" />}
+          {status === 'submitting' ? 'Sending…' : submitLabel} {status === 'submitting' ? null : <PiArrowRight aria-hidden="true" />}
         </button>
-        <p className="text-xs leading-5 text-[var(--color-subtle)]">We use your details only to respond to this inquiry.</p>
+        <p className="text-xs text-[var(--color-subtle)]">We use your details only to respond to this inquiry.</p>
       </div>
     </form>
   )

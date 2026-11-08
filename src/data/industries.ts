@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons'
-import { FiBookOpen, FiBox, FiBriefcase, FiHeart, FiShoppingBag, FiTruck } from 'react-icons/fi'
+import { PiBookOpen, PiCube, PiBriefcase, PiHeartbeat, PiShoppingBag, PiTruck } from 'react-icons/pi'
 import type { SolutionSlug } from './solutions'
 
 export type Industry = {
@@ -21,7 +21,7 @@ export type Industry = {
 export const industries: Industry[] = [
   {
     slug: 'healthcare',
-    icon: FiHeart,
+    icon: PiHeartbeat,
     name: 'Healthcare',
     tagline: 'Hospitals and clinics',
     summary: 'Patient flow, clinical records, and billing connected in one operating view for hospitals and clinics.',
@@ -29,7 +29,7 @@ export const industries: Industry[] = [
     heroText:
       'Hospitals and clinics lose time when registration, consultation, diagnostics, and billing are coordinated by hand. We build systems that connect them.',
     challenges: [
-      { title: 'Front-desk congestion', text: 'Manual registration and scheduling slow down patient intake during peak hours.' },
+      { title: 'Front desk congestion', text: 'Manual registration and scheduling slow down patient intake during peak hours.' },
       { title: 'Billing disconnected from care', text: 'Services delivered and services billed drift apart when records are separate.' },
       { title: 'Limited administrative visibility', text: 'Administrators struggle to see activity across departments in one place.' },
     ],
@@ -46,7 +46,7 @@ export const industries: Industry[] = [
   },
   {
     slug: 'logistics',
-    icon: FiTruck,
+    icon: PiTruck,
     name: 'Logistics & Transport',
     tagline: 'Shipping, ports, and truck parking',
     summary: 'Movement, status, and revenue tracked in one system for shipping operators, port teams, and parking sites.',
@@ -71,9 +71,9 @@ export const industries: Industry[] = [
   },
   {
     slug: 'distribution',
-    icon: FiBox,
+    icon: PiCube,
     name: 'Distribution & Warehousing',
-    tagline: 'Distributors and stock-driven businesses',
+    tagline: 'Distributors and stock driven businesses',
     summary: 'Inventory, inward and outward movement, and dispatch aligned so stock numbers can be trusted.',
     heroTitle: 'Inventory numbers your team can actually trust.',
     heroText:
@@ -96,7 +96,7 @@ export const industries: Industry[] = [
   },
   {
     slug: 'education',
-    icon: FiBookOpen,
+    icon: PiBookOpen,
     name: 'Education',
     tagline: 'Coaching centres and institutes',
     summary: 'Admissions, attendance, batches, and fee records managed in one structured admin system.',
@@ -106,7 +106,7 @@ export const industries: Industry[] = [
     challenges: [
       { title: 'Scattered student records', text: 'Admissions and student details spread across files and sheets.' },
       { title: 'Attendance effort', text: 'Daily attendance and batch tracking consume administrative time.' },
-      { title: 'Fee follow-up', text: 'Tracking dues and collections manually is slow and error-prone.' },
+      { title: 'Fee follow up', text: 'Tracking dues and collections manually is slow and error prone.' },
     ],
     workflow: ['Enquiry', 'Admission', 'Batch assignment', 'Attendance', 'Fees', 'Reports'],
     products: ['coaching-management'],
@@ -121,17 +121,17 @@ export const industries: Industry[] = [
   },
   {
     slug: 'retail',
-    icon: FiShoppingBag,
+    icon: PiShoppingBag,
     name: 'Retail & Food Service',
     tagline: 'Restaurants, takeaways, and stores',
-    summary: 'Orders, item records, and daily sales visible in one interface for fast-moving operations.',
-    heroTitle: 'Day-level control for fast-moving retail and food service.',
+    summary: 'Orders, item records, and daily sales visible in one interface for fast moving operations.',
+    heroTitle: 'Day level control for fast moving retail and food service.',
     heroText:
       'High order volume leaves little time for reconciliation. We build systems that record orders and sales as they happen, so owners see the day clearly.',
     challenges: [
       { title: 'Fragmented order handling', text: 'Orders tracked across disconnected tools lead to errors and delays.' },
-      { title: 'End-of-day reporting', text: 'Sales summaries are compiled manually after the fact.' },
-      { title: 'Limited item insight', text: 'Owners cannot easily see item-level performance.' },
+      { title: 'End of day reporting', text: 'Sales summaries are compiled manually after the fact.' },
+      { title: 'Limited item insight', text: 'Owners cannot easily see item level performance.' },
     ],
     workflow: ['Order', 'Kitchen / preparation', 'Dispatch', 'Payment', 'Daily summary'],
     products: ['retail-takeaway'],
@@ -146,16 +146,16 @@ export const industries: Industry[] = [
   },
   {
     slug: 'professional-services',
-    icon: FiBriefcase,
+    icon: PiBriefcase,
     name: 'Professional Services',
     tagline: 'CA firms, sales teams, and service businesses',
     summary: 'Client work, compliance checkpoints, pipelines, and invoicing organized for service businesses.',
-    heroTitle: 'Structure for client work, compliance, and follow-through.',
+    heroTitle: 'Structure for client work, compliance, and follow through.',
     heroText:
-      'Service businesses run on recurring client work and timely follow-up. We build systems that keep assignments, deadlines, pipelines, and invoices visible.',
+      'Service businesses run on recurring client work and timely follow up. We build systems that keep assignments, deadlines, pipelines, and invoices visible.',
     challenges: [
       { title: 'Deadlines tracked manually', text: 'Filing and compliance milestones depend on individual memory.' },
-      { title: 'Revenue follow-through', text: 'Invoices and collections slip when ownership is unclear.' },
+      { title: 'Revenue follow through', text: 'Invoices and collections slip when ownership is unclear.' },
       { title: 'Pipeline uncertainty', text: 'Managers cannot see whether targets are backed by real opportunities.' },
     ],
     workflow: ['Lead / client', 'Engagement', 'Assignments', 'Compliance checkpoints', 'Invoicing', 'Collections'],

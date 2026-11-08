@@ -70,8 +70,8 @@ export const principles = [
     text: 'Software should not break when the team grows. We plan for more users, deeper processes, and new modules.',
   },
   {
-    title: 'Multi-industry pattern knowledge',
-    text: 'Work across healthcare, logistics, distribution, education, retail, and professional services reveals patterns that single-vertical teams miss.',
+    title: 'Pattern knowledge across industries',
+    text: 'Work across healthcare, logistics, distribution, education, retail, and professional services reveals patterns that single vertical teams miss.',
   },
 ] as const
 
@@ -80,12 +80,12 @@ export const buyerFaqs = [
   {
     question: 'Can we see the software before we commit to anything?',
     answer:
-      'Yes. Every Qode27 product runs as a live interactive demo on this website — no sign-up, sample data only. After that, we arrange a walkthrough configured around your own roles and workflow.',
+      'Yes. Every Qode27 product runs as a live interactive demo on this website — no sign up, sample data only. After that, we arrange a walkthrough configured around your own roles and workflow.',
   },
   {
-    question: 'Do you sell ready-made products or build custom software?',
+    question: 'Do you sell ready made products or build custom software?',
     answer:
-      'Both. If one of our products fits your operation closely, we configure it. If it covers most of what you need, we extend it with business-specific modules. If your process is unique, we build the system from the ground up.',
+      'Both. If one of our products fits your operation closely, we configure it. If it covers most of what you need, we extend it with business specific modules. If your process is unique, we build the system from the ground up.',
   },
   {
     question: 'How is the cost of a project decided?',
@@ -100,7 +100,7 @@ export const buyerFaqs = [
   {
     question: 'What happens after the system goes live?',
     answer:
-      'We help your team adopt the system through onboarding, then keep improving it as the business grows. Support is matched to your operation — from business-hours support to a dedicated support model — and new modules can be added over time.',
+      'We help your team adopt the system through onboarding, then keep improving it as the business grows. Support is matched to your operation — from business hours support to a dedicated support model — and new modules can be added over time.',
   },
   {
     question: 'Will the software fit the way our business already works?',

@@ -53,7 +53,7 @@ export default function HomePage() {
             title="Every product shares a modular core."
             text="Roles, workflows, records, and reporting are engineered once and refined across every vertical — so each product inherits a proven base."
           />
-          <div className="mt-14">
+          <div className="mt-16">
             <SystemMap />
           </div>
         </div>
