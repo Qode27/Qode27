@@ -8,6 +8,7 @@ import HomeHero from '../components/home/HomeHero'
 import IndustriesIndex from '../components/home/IndustriesIndex'
 import PositioningStatement from '../components/home/PositioningStatement'
 import WorkPreview from '../components/home/WorkPreview'
+import LiveAppsSection from '../components/work/LiveAppsSection'
 import CtaSection from '../components/ui/CtaSection'
 import SectionIntro from '../components/ui/SectionIntro'
 import Seo from '../components/ui/Seo'
@@ -59,6 +60,7 @@ export default function HomePage() {
         </div>
       </section>
       <IndustriesIndex />
+      <LiveAppsSection />
       <WorkPreview />
       <ApproachTimeline />
       <BuyerFaq />

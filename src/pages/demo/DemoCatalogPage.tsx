@@ -5,6 +5,7 @@ import { DemoProductPreview } from '../../components/demo/DemoPrimitives'
 import Container from '../../components/ui/Container'
 import PageHero from '../../components/ui/PageHero'
 import Seo from '../../components/ui/Seo'
+import LiveAppsSection from '../../components/work/LiveAppsSection'
 import Button from '../../components/ui/Button'
 
 export default function DemoCatalogPage() {
@@ -30,6 +31,13 @@ export default function DemoCatalogPage() {
             </Button>
           </>
         }
+      />
+
+      <LiveAppsSection
+        className="pb-20"
+        eyebrow="Live on their own domains"
+        title="Three more products, running in production."
+        text="These open in a new tab on their own Qode27 subdomains."
       />
 
       <section className="pb-24">

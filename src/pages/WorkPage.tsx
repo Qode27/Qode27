@@ -6,6 +6,7 @@ import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import SectionIntro from '../components/ui/SectionIntro'
 import Seo from '../components/ui/Seo'
+import LiveAppsSection from '../components/work/LiveAppsSection'
 import { getProductBySlug, products, productHref } from '../data/products'
 import { caseStudies, scenarios } from '../data/work'
 
@@ -33,6 +34,8 @@ export default function WorkPage() {
           </>
         }
       />
+
+      <LiveAppsSection className="pb-20" />
 
       <section id="demonstrations" className="pb-24">
         <div className="section-shell">
