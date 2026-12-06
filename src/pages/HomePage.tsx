@@ -36,9 +36,9 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="Qode27 | Business Software, SaaS Platforms & Custom Software Development"
+        title="Overview | Qode27 Business Software, SaaS Platforms & Custom Software"
         description="Qode27 designs and builds SaaS platforms, web applications, and custom business software for healthcare, logistics, distribution, education, retail, and professional services."
-        canonicalPath="/"
+        canonicalPath="/overview"
         jsonLd={[organizationJsonLd, faqJsonLd]}
       />
       <HomeHero />

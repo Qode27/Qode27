@@ -2,8 +2,10 @@ import { Suspense, lazy } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import SiteLayout from './components/layout/SiteLayout'
+import WorldLayout from './components/layout/WorldLayout'
 import PageSkeleton from './components/ui/PageSkeleton'
 
+const WorldPage = lazy(() => import('./pages/WorldPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage'))
@@ -42,8 +44,11 @@ export default function App() {
           <Routes>
             <Route path="/demo/:appSlug" element={<DemoAppRoutePage />} />
             <Route path="/demo/:appSlug/:section" element={<DemoAppRoutePage />} />
+            <Route element={<WorldLayout />}>
+              <Route index element={<WorldPage />} />
+            </Route>
             <Route element={<SiteLayout />}>
-              <Route index element={<HomePage />} />
+              <Route path="/overview" element={<HomePage />} />
               <Route path="/demo" element={<DemoCatalogPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/services" element={<ServicesPage />} />

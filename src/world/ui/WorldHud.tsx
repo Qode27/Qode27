@@ -1,0 +1,152 @@
+import { Link } from 'react-router-dom'
+import { PiCheck, PiCompass, PiCube, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
+import type { WorldPhase } from '../engine/WorldEngine'
+import type { LocationId } from '../locations'
+import { locationById, worldLocations } from '../locations'
+import Minimap from './Minimap'
+import type { Subscribe } from './frameBus'
+
+type WorldHudProps = {
+  mode: '3d' | 'map'
+  phase: WorldPhase
+  current: LocationId | null
+  visited: Set<LocationId>
+  hint: boolean
+  subscribe?: Subscribe
+  canToggleMode: boolean
+  onEnter: (id: LocationId) => void
+  onHover: (id: LocationId | null) => void
+  onOverview: () => void
+  onZoom: (direction: 1 | -1) => void
+  onToggleMode: () => void
+  onDismissHint: () => void
+}
+
+const control =
+  'inline-flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 text-white backdrop-blur-md transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#272727] active:scale-[0.98] disabled:opacity-40'
+
+/** Everything layered over the world: where you are, how to move, and where you can go. */
+export default function WorldHud(props: WorldHudProps) {
+  const { mode, phase, current, visited, hint, subscribe, canToggleMode, onEnter, onHover, onOverview, onZoom, onToggleMode, onDismissHint } = props
+  const location = locationById(current)
+  const inside = phase === 'inside' || phase === 'entering'
+  const atOverview = !current && (phase === 'overview' || phase === 'loading' || mode === 'map')
+
+  return (
+    <>
+      {/* Location indicator */}
+      <div className={`pointer-events-none absolute left-4 top-20 z-20 max-w-[16rem] transition-opacity duration-300 sm:left-6 sm:top-24 lg:max-w-sm ${inside ? 'opacity-0' : 'opacity-100'}`}>
+        <div className="pointer-events-auto rounded-2xl bg-black/70 p-4 backdrop-blur-md lg:p-6">
+          <p className="mono text-xs tracking-wide text-[#2ec4b0]">{location ? location.district : 'World overview'}</p>
+          <h1 className="mt-1 text-lg font-semibold tracking-tight text-white lg:text-2xl">{location ? location.name : 'Explore the Qode27 world'}</h1>
+          <p className="mt-1 hidden text-sm text-white/60 lg:block">
+            {location ? location.purpose : 'Every building is part of what we do. Select one to step inside.'}
+          </p>
+          {!atOverview && !inside ? (
+            <button type="button" onClick={onOverview} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#d6b56a] transition-colors duration-300 hover:text-white">
+              <PiCompass aria-hidden="true" /> World overview
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {/* First-visit hint */}
+      {hint && !inside ? (
+        <div role="note" className="absolute left-1/2 top-24 z-20 hidden w-max max-w-[90vw] -translate-x-1/2 items-center gap-4 rounded-xl bg-black/75 px-4 py-3 text-sm text-white/80 backdrop-blur-md md:flex">
+          {mode === '3d' ? (
+            <span>
+              <strong className="font-semibold text-white">Drag</strong> to move · <strong className="font-semibold text-white">scroll</strong> to zoom ·{' '}
+              <strong className="font-semibold text-white">right drag</strong> to rotate · <strong className="font-semibold text-white">click</strong> a building to
+              enter
+            </span>
+          ) : (
+            <span>Select a building on the map to step inside.</span>
+          )}
+          <button type="button" onClick={onDismissHint} aria-label="Dismiss hint" className="rounded-md p-1 text-white/60 hover:text-white">
+            <PiX aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+
+      {/* Dock: travel between locations */}
+      <nav
+        aria-label="World locations"
+        className={`absolute inset-x-0 bottom-0 z-20 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity duration-300 sm:bottom-4 sm:px-0 ${inside ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      >
+        <ul className="mx-auto flex w-full max-w-max gap-1 overflow-x-auto rounded-2xl bg-black/75 p-2 backdrop-blur-md [scrollbar-width:none]">
+          <li>
+            <button
+              type="button"
+              onClick={onOverview}
+              aria-current={atOverview ? 'location' : undefined}
+              className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors duration-300 ${
+                atOverview ? 'bg-[#d6b56a] text-black' : 'text-white/80 hover:bg-white/[0.08] hover:text-white'
+              }`}
+            >
+              <PiCompass aria-hidden="true" /> World
+            </button>
+          </li>
+          {worldLocations.map((item, index) => {
+            const active = current === item.id
+            return (
+              <li key={item.id}>
+                <a
+                  href={`/?at=${item.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onEnter(item.id)
+                  }}
+                  onMouseEnter={() => onHover(item.id)}
+                  onMouseLeave={() => onHover(null)}
+                  aria-current={active ? 'location' : undefined}
+                  title={`${index + 1}. ${item.name}`}
+                  className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors duration-300 ${
+                    active ? 'bg-white text-black' : 'text-white/80 hover:bg-white/[0.08] hover:text-white'
+                  }`}
+                >
+                  {visited.has(item.id) ? (
+                    <PiCheck aria-label="visited" className={active ? 'text-black/60' : 'text-[#2ec4b0]'} />
+                  ) : (
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#d6b56a]" />
+                  )}
+                  {item.short}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+
+      {/* Camera tools and minimap */}
+      <div className={`absolute bottom-24 right-3 z-20 flex flex-col items-end gap-2 transition-opacity duration-300 sm:right-6 lg:bottom-6 ${inside ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
+        <div className="hidden rounded-2xl bg-black/70 p-2 backdrop-blur-md lg:block">
+          <Minimap subscribe={subscribe} current={current} visited={visited} onSelect={onEnter} className="h-40 w-40" />
+        </div>
+        <div className="flex gap-2 lg:flex-col">
+          {mode === '3d' ? (
+            <>
+              <button type="button" className={control} onClick={() => onZoom(1)} aria-label="Zoom in">
+                <PiPlus aria-hidden="true" />
+              </button>
+              <button type="button" className={control} onClick={() => onZoom(-1)} aria-label="Zoom out">
+                <PiMinus aria-hidden="true" />
+              </button>
+            </>
+          ) : null}
+          {canToggleMode ? (
+            <button type="button" className={control} onClick={onToggleMode} aria-label={mode === '3d' ? 'Switch to 2D map' : 'Switch to 3D world'} title={mode === '3d' ? '2D map' : '3D world'}>
+              {mode === '3d' ? <PiMapTrifold aria-hidden="true" /> : <PiCube aria-hidden="true" />}
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      <Link
+        to="/overview"
+        className={`absolute bottom-6 left-6 z-20 hidden rounded-lg bg-black/70 px-3 py-2 text-sm font-medium text-white/70 backdrop-blur-md transition-colors duration-300 hover:text-white xl:inline-flex ${inside ? 'pointer-events-none opacity-0' : ''}`}
+      >
+        Prefer reading? Classic overview
+      </Link>
+    </>
+  )
+}

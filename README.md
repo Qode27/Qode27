@@ -22,6 +22,25 @@ Legacy URLs (`/solutions/*`, `/custom-software`, `/case-studies`, `/pricing`, `/
 
 The site intentionally shows **no pricing**. Conversion is through consultation and demo requests.
 
+## Explorable world (homepage)
+
+`/` opens an explorable 3D world; the previous long-form homepage lives at `/overview`. The world is a separate module in `src/world/`:
+
+| Path | Responsibility |
+| --- | --- |
+| `locations.ts` | Data-driven config: buildings, islands, bridge, walkways |
+| `engine/WorldEngine.ts` | three.js scene, MapControls (pan, zoom, rotate, pinch), picking, camera tweens, enter/exit state machine |
+| `engine/buildings.ts` | Procedural buildings, each with a lifting roof, interior light, and hover glow |
+| `engine/environment.ts` | Islands, bridge, plazas, walkways, lamps, instanced trees, particles, data pulses |
+| `ui/WorldExperience.tsx` | Orchestration. The `?at=<location>` URL parameter decides which building is open, so deep links and the back button work |
+| `ui/WorldHud.tsx`, `Minimap.tsx`, `WorldLabels.tsx` | Location indicator, dock, zoom, minimap, keyboard-accessible building labels |
+| `ui/InteriorPanel.tsx`, `ui/interiors/` | Building interiors, built from the existing data files |
+| `ui/MapFallback.tsx` | 2D map used without WebGL, after a lost context, or by choice |
+
+To add a building: add a location in `locations.ts`, a builder for its `kind` in `engine/buildings.ts`, a glyph in `MapFallback.tsx`, and an interior in `ui/interiors/registry.ts`.
+
+The Solutions District links to the live apps at pharma.qode27.com, inventory.qode27.com, and auto.qode27.com. Their screenshots in `public/world/solutions/` were captured from the live sites; refresh them when those apps change.
+
 ## Contact form
 
 The inquiry form posts JSON to `VITE_INQUIRY_ENDPOINT` (see `.env.example`), e.g. a Formspree form URL or your own API route. Only public endpoint URLs belong in `VITE_*` variables — they are bundled into client code.
