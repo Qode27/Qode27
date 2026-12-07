@@ -18,21 +18,54 @@ type WorldLabelsProps = {
  */
 export default function WorldLabels({ subscribe, hovered, hidden, onHover, onSelect }: WorldLabelsProps) {
   const refs = useRef(new Map<LocationId, HTMLButtonElement>())
+  const hoveredRef = useRef(hovered)
+  useEffect(() => {
+    hoveredRef.current = hovered
+  }, [hovered])
 
-  useEffect(
-    () =>
-      subscribe((frame) => {
-        frame.labels.forEach((label) => {
-          const element = refs.current.get(label.id)
-          if (!element) return
-          element.style.transform = `translate3d(${Math.round(label.x)}px, ${Math.round(label.y)}px, 0) translate(-50%, -100%)`
-          element.style.opacity = label.visible ? '1' : '0'
-          element.style.pointerEvents = label.visible ? 'auto' : 'none'
-          element.style.zIndex = String(Math.round((1 - label.depth) * 1000))
-        })
-      }),
-    [subscribe],
-  )
+  useEffect(() => {
+    // Label pill sizes, measured lazily and refreshed on resize (never every frame).
+    const sizes = new Map<LocationId, { w: number; h: number }>()
+    const measure = (id: LocationId, element: HTMLButtonElement) => {
+      let size = sizes.get(id)
+      if (!size) {
+        const pill = element.firstElementChild as HTMLElement | null
+        size = { w: pill?.offsetWidth ?? 80, h: pill?.offsetHeight ?? 28 }
+        sizes.set(id, size)
+      }
+      return size
+    }
+    const onResize = () => sizes.clear()
+    window.addEventListener('resize', onResize)
+
+    const unsubscribe = subscribe((frame) => {
+      // Declutter: nearest labels claim their space first; a farther label that would overlap one
+      // already placed is hidden. The hovered label always shows.
+      const placed: { x: number; y: number; w: number; h: number }[] = []
+      const ordered = [...frame.labels].sort((a, b) => {
+        if (a.id === hoveredRef.current) return -1
+        if (b.id === hoveredRef.current) return 1
+        return a.depth - b.depth
+      })
+      ordered.forEach((label) => {
+        const element = refs.current.get(label.id)
+        if (!element) return
+        const { w, h } = measure(label.id, element)
+        const box = { x: label.x - w / 2, y: label.y - h - 12, w, h }
+        const overlaps = placed.some((other) => box.x < other.x + other.w + 4 && box.x + box.w + 4 > other.x && box.y < other.y + other.h + 2 && box.y + box.h + 2 > other.y)
+        const show = label.visible && (!overlaps || label.id === hoveredRef.current)
+        if (show) placed.push(box)
+        element.style.transform = `translate3d(${Math.round(label.x)}px, ${Math.round(label.y)}px, 0) translate(-50%, -100%)`
+        element.style.opacity = show ? '1' : '0'
+        element.style.pointerEvents = show ? 'auto' : 'none'
+        element.style.zIndex = String(Math.round((1 - label.depth) * 1000) + (label.id === hoveredRef.current ? 2000 : 0))
+      })
+    })
+    return () => {
+      unsubscribe()
+      window.removeEventListener('resize', onResize)
+    }
+  }, [subscribe])
 
   return (
     <div className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${hidden ? 'opacity-0' : 'opacity-100'}`} aria-hidden={hidden}>
@@ -56,8 +89,8 @@ export default function WorldLabels({ subscribe, hovered, hidden, onHover, onSel
             className="absolute left-0 top-0 flex flex-col items-center opacity-0 transition-opacity duration-300 will-change-transform"
           >
             <span
-              className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold backdrop-blur-md sm:gap-2 sm:rounded-lg sm:px-3 sm:py-2 sm:text-sm transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                active ? 'bg-[#d6b56a] text-black' : 'bg-black/60 text-white'
+              className={`relative flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold backdrop-blur-md transition-[color,background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:-inset-2 before:content-[''] active:scale-95 sm:gap-2 sm:rounded-lg sm:px-3 sm:py-2 sm:text-sm ${
+                active ? '-translate-y-0.5 bg-[#d6b56a] text-black' : 'bg-black/60 text-white'
               }`}
             >
               <span className={`mono text-xs ${active ? 'text-black/60' : 'text-[#2ec4b0]'}`}>{index + 1}</span>

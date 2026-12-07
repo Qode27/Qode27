@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { WorldEngine, WorldPhase } from '../engine/WorldEngine'
+import { getLiveApp } from '../../data/liveApps'
 import { isLocationId, locationById, worldLocations, type LocationId } from '../locations'
 import { createFrameBus } from './frameBus'
 import InteriorPanel from './InteriorPanel'
@@ -71,18 +72,31 @@ export default function WorldExperience() {
   const containerRef = useRef<HTMLDivElement>(null)
   const engineRef = useRef<WorldEngine | null>(null)
   const engineTarget = useRef<LocationId | null>(null)
+  const lastSelect = useRef(0)
+  const [previous, setPrevious] = useState<LocationId | null>(null)
   const bus = useMemo(createFrameBus, [])
+
+  /** Warm the image cache for a building's interior before the visitor arrives. */
+  const preload = useCallback((id: LocationId | null) => {
+    const app = id ? getLiveApp(id) : undefined
+    if (app) new Image().src = app.screenshot
+  }, [])
 
   // ---------- URL-driven navigation ----------
 
   const enterLocation = useCallback(
     (id: LocationId) => {
       if (id === at) return
+      // Ignore a second selection within a moment of the first (double clicks, quick double taps).
+      const now = performance.now()
+      if (now - lastSelect.current < 350) return
+      lastSelect.current = now
+      preload(id)
       // Opening from the world pushes a history entry; moving between buildings replaces it.
       // Keep the existing history state when replacing, so a deep-linked visit never "goes back" off the site.
       setParams({ at: id }, at ? { replace: true, state: routerLocation.state } : { state: { world: true } })
     },
-    [at, setParams, routerLocation.state],
+    [at, setParams, routerLocation.state, preload],
   )
   const enterRef = useRef(enterLocation)
   useEffect(() => {
@@ -131,6 +145,7 @@ export default function WorldExperience() {
           },
         )
         engineRef.current = engine
+        if (import.meta.env.DEV) (window as unknown as { __qode27World?: WorldEngine }).__qode27World = engine
         return engine.init()
       })
       .catch(() => {
@@ -160,7 +175,25 @@ export default function WorldExperience() {
     }
   }, [at, mode, ready])
 
-  const interiorOpen = Boolean(at) && (mode === 'map' || (phase === 'inside' && engineCurrent === at))
+  // The interior starts sliding in as the camera begins its final approach, not after it lands.
+  const interiorOpen = Boolean(at) && (mode === 'map' || ((phase === 'entering' || phase === 'inside') && engineCurrent === at))
+
+  // Remember the last building visited, for the "back to" shortcut.
+  useEffect(() => {
+    if (interiorOpen && at) return () => setPrevious(at)
+  }, [interiorOpen, at])
+
+  // Stop the page from rubber-banding or pull-to-refresh while exploring on touch screens.
+  useEffect(() => {
+    const html = document.documentElement
+    const previousValue = html.style.overscrollBehavior
+    html.style.overscrollBehavior = 'none'
+    document.body.style.overscrollBehavior = 'none'
+    return () => {
+      html.style.overscrollBehavior = previousValue
+      document.body.style.overscrollBehavior = ''
+    }
+  }, [])
 
   // Remember which buildings have been visited.
   useEffect(() => {
@@ -177,9 +210,11 @@ export default function WorldExperience() {
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return
       if (event.key === 'Escape') {
         if (at) closeInterior()
-        else if (phase === 'focused') goOverview()
+        else if (phase !== 'overview') goOverview()
         return
       }
+      if (event.key === '+' || event.key === '=') return engineRef.current?.zoom(1)
+      if (event.key === '-' || event.key === '_') return engineRef.current?.zoom(-1)
       const index = event.key === '0' ? 9 : Number(event.key) - 1
       if (!event.metaKey && !event.ctrlKey && !event.altKey && index >= 0 && index < worldLocations.length) enterLocation(worldLocations[index].id)
     }
@@ -187,10 +222,14 @@ export default function WorldExperience() {
     return () => window.removeEventListener('keydown', onKey)
   }, [at, phase, closeInterior, goOverview, enterLocation])
 
-  const onHover = useCallback((id: LocationId | null) => {
-    setHovered(id)
-    engineRef.current?.setHovered(id)
-  }, [])
+  const onHover = useCallback(
+    (id: LocationId | null) => {
+      setHovered(id)
+      engineRef.current?.setHovered(id)
+      preload(id)
+    },
+    [preload],
+  )
 
   const dismissHint = () => {
     setHint(false)
@@ -199,29 +238,32 @@ export default function WorldExperience() {
 
   const current = at ?? engineCurrent
   const openLocation = at ? locationById(at) : undefined
-  const travelling = mode === '3d' && (phase === 'entering' || phase === 'inside')
+  const dimmed = mode === '3d' && (phase === 'entering' || phase === 'inside')
+  const frozen = mode === '3d' && phase === 'inside'
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#050506] text-white">
       {mode === '3d' ? (
         <div
           ref={containerRef}
-          className={`absolute inset-0 transition-[filter,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            travelling ? 'scale-[1.03] blur-[6px] brightness-50' : ''
-          }`}
+          className={`absolute inset-0 transition-[filter,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${frozen ? 'scale-[1.02] blur-[6px]' : ''}`}
         />
       ) : (
         <MapFallback current={current} hovered={hovered} onHover={onHover} onSelect={enterLocation} />
       )}
 
+      {/* Dimming is a cheap overlay while the camera still moves; blur waits until the frame is frozen. */}
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${dimmed ? 'opacity-50' : 'opacity-0'}`} />
+
       {mode === '3d' ? (
-        <WorldLabels subscribe={bus.subscribe} hovered={hovered} hidden={!ready || phase === 'flying' || travelling || phase === 'exiting'} onHover={onHover} onSelect={enterLocation} />
+        <WorldLabels subscribe={bus.subscribe} hovered={hovered} hidden={!ready || phase === 'flying' || dimmed || phase === 'exiting'} onHover={onHover} onSelect={enterLocation} />
       ) : null}
 
       <WorldHud
         mode={mode}
         phase={mode === 'map' ? (at ? 'inside' : 'overview') : phase}
         current={current}
+        previous={previous && previous !== current ? previous : null}
         visited={visited}
         hint={hint && ready}
         subscribe={mode === '3d' ? bus.subscribe : undefined}
@@ -241,7 +283,7 @@ export default function WorldExperience() {
       {mode === '3d' ? <LoadingOverlay progress={progress} visible={!ready} /> : null}
 
       <p className="sr-only" aria-live="polite">
-        {openLocation && interiorOpen ? `Inside ${openLocation.name}` : current && phase === 'focused' ? `Outside ${locationById(current)?.name}` : ''}
+        {openLocation && interiorOpen ? `Inside ${openLocation.name}` : current && phase === 'flying' ? `Travelling to ${locationById(current)?.name}` : ''}
       </p>
     </div>
   )

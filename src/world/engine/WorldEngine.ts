@@ -34,7 +34,9 @@ type Tween = { start: number; duration: number; step: (t: number) => void; resol
 
 const MIN_DISTANCE = 14
 const MAX_DISTANCE = 300
-const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+/** Yield to the browser between build steps. A macrotask (not rAF) so background tabs keep building. */
+const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+const FRAME_BUDGET_MS = 1000 / 60
 
 /**
  * Owns the three.js scene for the explorable world. React talks to it through commands
@@ -73,6 +75,24 @@ export class WorldEngine {
   private cleanup: (() => void)[] = []
   private projected = new THREE.Vector3()
 
+  // Smooth zoom: wheel/button input adds log-scale impulse that is spent over a few frames,
+  // zooming about the ground point under the cursor.
+  private zoomImpulse = 0
+  private zoomAnchor = new THREE.Vector3()
+  private ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
+
+  // Click acknowledgement: building id -> time the pulse started.
+  private pulses = new Map<LocationId, number>()
+
+  // Frame pacing and adaptive quality.
+  private sun!: THREE.DirectionalLight
+  private lastRender = 0
+  private nextFrameAt = 0
+  private frameCount = 0
+  private frameEma = 1000 / 60
+  private slowSince = 0
+  private quality: 'high' | 'low' = 'high'
+
   constructor(container: HTMLElement, locations: WorldLocation[], options: EngineOptions, events: EngineEvents) {
     this.container = container
     this.locations = locations
@@ -84,6 +104,7 @@ export class WorldEngine {
 
   async init() {
     const { quality } = this.options
+    this.quality = quality
     this.renderer = new THREE.WebGLRenderer({ antialias: quality === 'high', powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, quality === 'high' ? 1.75 : 1.25))
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -91,6 +112,9 @@ export class WorldEngine {
     this.renderer.toneMappingExposure = 1.05
     this.renderer.shadowMap.enabled = quality === 'high'
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    // The world is mostly static: shadows are refreshed on a schedule rather than every frame.
+    this.renderer.shadowMap.autoUpdate = false
+    this.renderer.shadowMap.needsUpdate = true
     const canvas = this.renderer.domElement
     canvas.style.display = 'block'
     canvas.style.width = '100%'
@@ -123,16 +147,17 @@ export class WorldEngine {
     Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 200 })
     sun.shadow.bias = -0.0006
     this.scene.add(sun, sun.target)
+    this.sun = sun
     const rim = new THREE.DirectionalLight(palette.teal, 0.5)
     rim.position.set(-50, 20, -40)
     this.scene.add(rim)
-    await nextFrame()
+    await yieldTask()
     this.events.onProgress?.(25)
 
     this.materials = createSharedMaterials()
     this.environment = createEnvironment(this.locations, this.materials, this.options)
     this.scene.add(this.environment.root)
-    await nextFrame()
+    await yieldTask()
     this.events.onProgress?.(45)
 
     for (const [index, location] of this.locations.entries()) {
@@ -143,12 +168,12 @@ export class WorldEngine {
       this.hover.set(location.id, 0)
       this.open.set(location.id, 0)
       this.events.onProgress?.(45 + Math.round(((index + 1) / this.locations.length) * 40))
-      await nextFrame()
+      await yieldTask()
     }
 
     this.controls = new MapControls(this.camera, canvas)
     this.controls.enableDamping = !this.options.reducedMotion
-    this.controls.dampingFactor = 0.08
+    this.controls.dampingFactor = 0.07
     this.controls.screenSpacePanning = false
     this.controls.minDistance = MIN_DISTANCE
     this.controls.maxDistance = MAX_DISTANCE
@@ -156,8 +181,11 @@ export class WorldEngine {
     this.controls.maxPolarAngle = 1.2
     this.controls.zoomSpeed = 0.9
     this.controls.panSpeed = 0.9
-    this.controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }
-    this.controls.addEventListener('change', this.clampTarget)
+    this.controls.rotateSpeed = 0.55
+    this.controls.keyPanSpeed = 18
+    // One finger pans, two fingers pinch and pan. Rotation stays on right-drag so pinching never spins the map.
+    this.controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN }
+    this.controls.listenToKeyEvents(window)
 
     this.bindEvents(canvas)
     this.resize()
@@ -197,6 +225,8 @@ export class WorldEngine {
     this.current = id
     this.renderSuspended = false
     this.hovered = null
+    this.zoomImpulse = 0
+    this.pulses.set(id, performance.now())
     this.events.onHover?.(null)
 
     if (previous && previous !== id) void this.animateOpen(previous, 0, 500)
@@ -204,12 +234,15 @@ export class WorldEngine {
     const from = poseFromCamera(this.camera, this.controls.target)
     const exterior = this.exteriorPose(building, location)
     const travel = from.target.distanceTo(exterior.target)
-    await this.animateCamera(exterior, THREE.MathUtils.clamp(900 + travel * 22, 1000, 1900), Math.min(18, travel * 0.35))
+    // Longer trips take longer and arc higher, so the camera rises over the island instead of skimming roofs.
+    const duration = THREE.MathUtils.clamp(700 + travel * 14, 850, 1700)
+    const lift = travel < 8 ? travel * 0.3 : Math.min(24, 4 + travel * 0.3)
+    await this.animateCamera(exterior, duration, lift)
     if (token !== this.token) return
 
     this.setPhase('entering', id)
     const inside: CameraPose = { ...exterior, distance: exterior.distance * 0.48, polar: exterior.polar - 0.08 }
-    await Promise.all([this.animateOpen(id, 1, 1000), this.animateCamera(inside, 1100, 0, easeOutQuint)])
+    await Promise.all([this.animateOpen(id, 1, 900), this.animateCamera(inside, 950, 0, easeOutQuint)])
     if (token !== this.token) return
     this.setPhase('inside', id)
     // Freeze the frame behind the interior to save battery; resume on exit.
@@ -218,19 +251,21 @@ export class WorldEngine {
     }, 700)
   }
 
-  /** Step out of the current building to its exterior view. */
+  /**
+   * Step out of the current building: the roof settles while the camera pulls back up to the
+   * world overview, keeping the building in view so the journey reads as one continuous move.
+   */
   async exit() {
     const id = this.current
     if (!id) return this.overview()
-    const building = this.buildings.get(id)
-    const location = this.locations.find((item) => item.id === id)
-    if (!building || !location) return
     const token = ++this.token
     this.renderSuspended = false
+    this.zoomImpulse = 0
     this.setPhase('exiting', id)
-    await Promise.all([this.animateOpen(id, 0, 800), this.animateCamera(this.exteriorPose(building, location), 900)])
+    await Promise.all([this.animateOpen(id, 0, 800), this.animateCamera(this.overviewPose(), 1300, 6)])
     if (token !== this.token) return
-    this.setPhase('focused', id)
+    this.current = null
+    this.setPhase('overview', null)
   }
 
   /** Return to the elevated view of the whole island. */
@@ -246,11 +281,11 @@ export class WorldEngine {
     this.setPhase('overview', null)
   }
 
+  /** Zoom buttons and keys: zoom about the centre of the view with the same easing as the wheel. */
   zoom(direction: 1 | -1) {
-    if (this.phase === 'inside' || this.phase === 'entering') return
-    const pose = poseFromCamera(this.camera, this.controls.target)
-    const distance = THREE.MathUtils.clamp(pose.distance * (direction > 0 ? 0.7 : 1.42), MIN_DISTANCE, MAX_DISTANCE)
-    void this.animateCamera({ ...pose, distance }, 450)
+    if (!this.controls?.enabled) return
+    this.zoomAnchor.copy(this.controls.target)
+    this.zoomImpulse = THREE.MathUtils.clamp(this.zoomImpulse + (direction > 0 ? -0.42 : 0.42), -1.2, 1.2)
   }
 
   setPaused(paused: boolean) {
@@ -313,8 +348,11 @@ export class WorldEngine {
     }
   }
 
-  /** Keeps the pan target over land: inside the nearest island, or anywhere along the bridge corridor. */
-  private clampTarget = () => {
+  /**
+   * Elastic bounds: if the view drifts past the islands it eases back over land a little each
+   * frame, instead of snapping, so panning near the edge feels soft rather than blocked.
+   */
+  private applySoftBounds(dt: number) {
     const target = this.controls.target
     const inside = islands.some(({ center: [x, z], radius }) => Math.hypot(target.x - x, target.z - z) <= radius - 2)
     if (inside) return
@@ -331,12 +369,32 @@ export class WorldEngine {
     })
     if (!best) return
     const { x, z } = best
-    const dx = x - target.x
-    const dz = z - target.z
+    const k = this.options.reducedMotion ? 1 : 1 - Math.exp(-dt * 7)
+    const dx = (x - target.x) * k
+    const dz = (z - target.z) * k
     target.x += dx
     target.z += dz
     this.camera.position.x += dx
     this.camera.position.z += dz
+  }
+
+  /** Spend part of the pending zoom impulse, zooming about the anchor point on the ground. */
+  private applyZoom(dt: number) {
+    if (Math.abs(this.zoomImpulse) < 0.0005) {
+      this.zoomImpulse = 0
+      return
+    }
+    const step = this.options.reducedMotion ? this.zoomImpulse : this.zoomImpulse * (1 - Math.exp(-dt * 11))
+    this.zoomImpulse -= step
+    const target = this.controls.target
+    const offset = this.camera.position.clone().sub(target)
+    const distance = offset.length()
+    const next = THREE.MathUtils.clamp(distance * Math.exp(step), MIN_DISTANCE, MAX_DISTANCE)
+    if (next === MIN_DISTANCE || next === MAX_DISTANCE) this.zoomImpulse = 0
+    const factor = next / distance
+    target.x = this.zoomAnchor.x + (target.x - this.zoomAnchor.x) * factor
+    target.z = this.zoomAnchor.z + (target.z - this.zoomAnchor.z) * factor
+    this.camera.position.copy(target).add(offset.multiplyScalar(factor))
   }
 
   private runTween(key: string, duration: number, step: (t: number) => void) {
@@ -376,7 +434,7 @@ export class WorldEngine {
     let downX = 0
     let downY = 0
     let downTime = 0
-    const setPointer = (event: PointerEvent) => {
+    const setPointer = (event: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
       this.pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1)
     }
@@ -401,8 +459,10 @@ export class WorldEngine {
       downX = event.clientX
       downY = event.clientY
       downTime = performance.now()
+      if (!this.hovered && interactive()) canvas.style.cursor = 'grabbing'
     }
     const onUp = (event: PointerEvent) => {
+      if (canvas.style.cursor === 'grabbing') canvas.style.cursor = 'grab'
       if (!interactive()) return
       const moved = Math.hypot(event.clientX - downX, event.clientY - downY)
       if (moved > 6 || performance.now() - downTime > 600) return
@@ -421,6 +481,23 @@ export class WorldEngine {
       event.preventDefault()
       this.events.onError?.(new Error('WebGL context lost'))
     }
+    // Wheel zoom is handled here (eased, toward the cursor) instead of by MapControls' stepped dolly.
+    // Captured on the container so it runs before the controls' own listener on the canvas.
+    const hitPoint = new THREE.Vector3()
+    const onWheel = (event: WheelEvent) => {
+      if (!this.controls.enabled) return
+      event.preventDefault()
+      event.stopPropagation()
+      setPointer(event)
+      this.raycaster.setFromCamera(this.pointer, this.camera)
+      if (this.raycaster.ray.intersectPlane(this.ground, hitPoint)) this.zoomAnchor.copy(hitPoint)
+      else this.zoomAnchor.copy(this.controls.target)
+      const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY
+      this.zoomImpulse = THREE.MathUtils.clamp(this.zoomImpulse + THREE.MathUtils.clamp(delta, -120, 120) * 0.0024, -1.2, 1.2)
+    }
+    this.container.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    this.cleanup.push(() => this.container.removeEventListener('wheel', onWheel, { capture: true }))
+
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerdown', onDown)
     canvas.addEventListener('pointerup', onUp)
@@ -459,9 +536,15 @@ export class WorldEngine {
     if (this.disposed) return
     this.frameId = requestAnimationFrame(this.loop)
     if (this.paused) return
+    const now = performance.now()
+    // Cap at ~60 fps: high-refresh displays gain nothing visible here, and the GPU stays cool.
+    // An accumulating schedule, so a 120 or 144 Hz display averages a true 60 instead of rounding down.
+    if (now < this.nextFrameAt - 1) return
+    this.nextFrameAt = Math.max(this.nextFrameAt + FRAME_BUDGET_MS, now - FRAME_BUDGET_MS)
+    const interval = now - this.lastRender
+    this.lastRender = now
     const dt = Math.min(this.clock.getDelta(), 0.05)
     const time = this.clock.elapsedTime
-    const now = performance.now()
 
     this.tweens.forEach((tween) => {
       const t = Math.min(1, (now - tween.start) / tween.duration)
@@ -470,19 +553,82 @@ export class WorldEngine {
     })
     if (this.renderSuspended) return
 
-    if (this.controls.enabled) this.controls.update()
+    if (this.controls.enabled) {
+      this.applyZoom(dt)
+      this.controls.update()
+      this.applySoftBounds(dt)
+    }
+
     const ease = 1 - Math.exp(-dt * 10)
+    let index = 0
     this.buildings.forEach((building, id) => {
       const hoverTarget = this.hovered === id ? 1 : 0
       const hover = THREE.MathUtils.lerp(this.hover.get(id) ?? 0, hoverTarget, ease)
       this.hover.set(id, hover)
       building.update({ hover, open: this.open.get(id) ?? 0, time: this.options.reducedMotion ? 0 : time })
+
+      // Click acknowledgement: a quick swell of the building and its ring.
+      const started = this.pulses.get(id)
+      let pulse = 0
+      if (started !== undefined) {
+        const p = (now - started) / 420
+        if (p >= 1) this.pulses.delete(id)
+        else pulse = Math.sin(Math.PI * p)
+      }
+      building.group.scale.setScalar(1 + pulse * 0.045)
+
+      // Rings breathe gently so every enterable building reads as interactive.
+      const breathe = this.options.reducedMotion ? 0.5 : 0.5 + 0.5 * Math.sin(time * 1.4 + index * 0.9)
       const ring = this.environment.plazaRings.get(id)
-      if (ring) ring.opacity = 0.18 + hover * 0.7 + (this.current === id ? 0.4 : 0)
+      if (ring) ring.opacity = Math.min(1, 0.12 + breathe * 0.1 + hover * 0.7 + pulse * 0.6 + (this.current === id ? 0.4 : 0))
+      index += 1
     })
     this.environment.update(time)
+
+    this.frameCount += 1
+    if (this.sun.castShadow && this.frameCount % 3 === 0) this.renderer.shadowMap.needsUpdate = true
     this.renderer.render(this.scene, this.camera)
+    this.adaptQuality(interval, now)
     this.emitFrame()
+  }
+
+  /** Steps quality down (pixel ratio, then shadows) if frames stay slow for two seconds. */
+  private adaptQuality(interval: number, now: number) {
+    if (interval > 200) return // tab switches and pauses are not slow frames
+    this.frameEma += (interval - this.frameEma) * 0.05
+    if (this.frameEma < 26) {
+      this.slowSince = 0
+      return
+    }
+    if (!this.slowSince) {
+      this.slowSince = now
+      return
+    }
+    if (now - this.slowSince < 2000) return
+    this.slowSince = 0
+    const ratio = this.renderer.getPixelRatio()
+    if (ratio > 1) {
+      this.renderer.setPixelRatio(Math.max(1, ratio - 0.25))
+      this.resize()
+    } else if (this.sun.castShadow) {
+      this.sun.castShadow = false
+      this.quality = 'low'
+    }
+  }
+
+  /** Development-only diagnostics, read from the browser console. */
+  debugInfo() {
+    return {
+      quality: this.quality,
+      pixelRatio: this.renderer.getPixelRatio(),
+      shadows: this.sun.castShadow,
+      frameMs: Math.round(this.frameEma * 10) / 10,
+      drawCalls: this.renderer.info.render.calls,
+      triangles: this.renderer.info.render.triangles,
+      geometries: this.renderer.info.memory.geometries,
+      textures: this.renderer.info.memory.textures,
+      phase: this.phase,
+    }
   }
 
   private emitFrame() {

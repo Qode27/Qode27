@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { PiCheck, PiCompass, PiCube, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
+import { PiArrowBendUpLeft, PiCheck, PiCompass, PiCube, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
 import type { WorldPhase } from '../engine/WorldEngine'
 import type { LocationId } from '../locations'
 import { locationById, worldLocations } from '../locations'
@@ -10,6 +10,8 @@ type WorldHudProps = {
   mode: '3d' | 'map'
   phase: WorldPhase
   current: LocationId | null
+  /** The last building visited, offered as a one-tap way back. */
+  previous: LocationId | null
   visited: Set<LocationId>
   hint: boolean
   subscribe?: Subscribe
@@ -23,13 +25,15 @@ type WorldHudProps = {
 }
 
 const control =
-  'inline-flex h-10 w-10 items-center justify-center rounded-lg bg-black/70 text-white backdrop-blur-md transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#272727] active:scale-[0.98] disabled:opacity-40'
+  'inline-flex h-11 w-11 items-center justify-center rounded-lg bg-black/70 lg:h-10 lg:w-10 text-white backdrop-blur-md transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#272727] active:scale-[0.98] disabled:opacity-40'
 
 /** Everything layered over the world: where you are, how to move, and where you can go. */
 export default function WorldHud(props: WorldHudProps) {
-  const { mode, phase, current, visited, hint, subscribe, canToggleMode, onEnter, onHover, onOverview, onZoom, onToggleMode, onDismissHint } = props
+  const { mode, phase, current, previous, visited, hint, subscribe, canToggleMode, onEnter, onHover, onOverview, onZoom, onToggleMode, onDismissHint } = props
   const location = locationById(current)
+  const back = locationById(previous)
   const inside = phase === 'inside' || phase === 'entering'
+  const travelling = phase === 'flying' && Boolean(location)
   const atOverview = !current && (phase === 'overview' || phase === 'loading' || mode === 'map')
 
   return (
@@ -37,24 +41,51 @@ export default function WorldHud(props: WorldHudProps) {
       {/* Location indicator */}
       <div className={`pointer-events-none absolute left-4 top-20 z-20 max-w-[16rem] transition-opacity duration-300 sm:left-6 sm:top-24 lg:max-w-sm ${inside ? 'opacity-0' : 'opacity-100'}`}>
         <div className="pointer-events-auto rounded-2xl bg-black/70 p-4 backdrop-blur-md lg:p-6">
-          <p className="mono text-xs tracking-wide text-[#2ec4b0]">{location ? location.district : 'World overview'}</p>
+          <p className="mono text-xs tracking-wide text-[#2ec4b0]" aria-live="polite">
+            {travelling ? (
+              <span className="inline-flex items-center gap-2">
+                <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#2ec4b0]" /> Travelling to
+              </span>
+            ) : location ? (
+              location.district
+            ) : (
+              'World overview'
+            )}
+          </p>
           <h1 className="mt-1 text-lg font-semibold tracking-tight text-white lg:text-2xl">{location ? location.name : 'Explore the Qode27 world'}</h1>
           <p className="mt-1 hidden text-sm text-white/60 lg:block">
             {location ? location.purpose : 'Every building is part of what we do. Select one to step inside.'}
           </p>
-          {!atOverview && !inside ? (
-            <button type="button" onClick={onOverview} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#d6b56a] transition-colors duration-300 hover:text-white">
-              <PiCompass aria-hidden="true" /> World overview
-            </button>
-          ) : null}
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 empty:hidden">
+            {!atOverview && !inside ? (
+              <button type="button" onClick={onOverview} className="inline-flex min-h-8 items-center gap-2 text-sm font-semibold text-[#d6b56a] transition-colors duration-300 hover:text-white">
+                <PiCompass aria-hidden="true" /> World overview
+              </button>
+            ) : null}
+            {back && !inside && !travelling ? (
+              <button
+                type="button"
+                onClick={() => onEnter(back.id)}
+                className="inline-flex min-h-8 items-center gap-2 text-sm font-semibold text-white/70 transition-colors duration-300 hover:text-white"
+              >
+                <PiArrowBendUpLeft aria-hidden="true" /> Back to {back.short}
+              </button>
+            ) : null}
+          </div>
         </div>
       </div>
 
       {/* First-visit hint */}
       {hint && !inside ? (
-        <div role="note" className="absolute left-1/2 top-24 z-20 hidden w-max max-w-[90vw] -translate-x-1/2 items-center gap-4 rounded-xl bg-black/75 px-4 py-3 text-sm text-white/80 backdrop-blur-md md:flex">
+        <div role="note" className="absolute bottom-40 left-1/2 z-20 flex w-max max-w-[90vw] -translate-x-1/2 items-center gap-3 rounded-xl bg-black/75 px-4 py-3 text-sm text-white/80 backdrop-blur-md md:bottom-24 md:gap-4">
           {mode === '3d' ? (
-            <span>
+            <span className="md:hidden">
+              <strong className="font-semibold text-white">Drag</strong> to move · <strong className="font-semibold text-white">pinch</strong> to zoom ·{' '}
+              <strong className="font-semibold text-white">tap</strong> a building
+            </span>
+          ) : null}
+          {mode === '3d' ? (
+            <span className="hidden md:inline">
               <strong className="font-semibold text-white">Drag</strong> to move · <strong className="font-semibold text-white">scroll</strong> to zoom ·{' '}
               <strong className="font-semibold text-white">right drag</strong> to rotate · <strong className="font-semibold text-white">click</strong> a building to
               enter
@@ -62,7 +93,7 @@ export default function WorldHud(props: WorldHudProps) {
           ) : (
             <span>Select a building on the map to step inside.</span>
           )}
-          <button type="button" onClick={onDismissHint} aria-label="Dismiss hint" className="rounded-md p-1 text-white/60 hover:text-white">
+          <button type="button" onClick={onDismissHint} aria-label="Dismiss hint" className="-m-2 rounded-md p-2 text-white/60 transition-colors duration-300 hover:text-white">
             <PiX aria-hidden="true" />
           </button>
         </div>
@@ -79,7 +110,7 @@ export default function WorldHud(props: WorldHudProps) {
               type="button"
               onClick={onOverview}
               aria-current={atOverview ? 'location' : undefined}
-              className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors duration-300 ${
+              className={`inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 active:scale-[0.97] lg:h-10 text-sm font-semibold transition-colors duration-300 ${
                 atOverview ? 'bg-[#d6b56a] text-black' : 'text-white/80 hover:bg-white/[0.08] hover:text-white'
               }`}
             >
@@ -100,7 +131,7 @@ export default function WorldHud(props: WorldHudProps) {
                   onMouseLeave={() => onHover(null)}
                   aria-current={active ? 'location' : undefined}
                   title={`${index + 1}. ${item.name}`}
-                  className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-colors duration-300 ${
+                  className={`inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 active:scale-[0.97] lg:h-10 text-sm font-medium transition-colors duration-300 ${
                     active ? 'bg-white text-black' : 'text-white/80 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >

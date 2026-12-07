@@ -45,7 +45,13 @@ export default function SolutionInterior({ slug }: { slug: 'pharma' | 'inventory
               height={800}
               loading="lazy"
               decoding="async"
-              className="block h-auto w-full"
+              ref={(img) => {
+                if (img?.complete) img.dataset.loaded = 'true'
+              }}
+              onLoad={(event) => {
+                event.currentTarget.dataset.loaded = 'true'
+              }}
+              className="block aspect-[16/10] h-auto w-full bg-white/[0.03] opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[loaded=true]:opacity-100"
             />
           </a>
           <figcaption className="px-4 py-3 text-xs text-white/50">Screenshot of the public demo. It uses sample data.</figcaption>
