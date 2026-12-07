@@ -39,7 +39,12 @@ The site intentionally shows **no pricing**. Conversion is through consultation 
 
 To add a building: add a location in `locations.ts`, a builder for its `kind` in `engine/buildings.ts`, a glyph in `MapFallback.tsx`, and an interior in `ui/interiors/registry.ts`.
 
-The Solutions District links to the live apps at pharma.qode27.com, inventory.qode27.com, and auto.qode27.com. Their screenshots in `public/world/solutions/` were captured from the live sites; refresh them when those apps change.
+The Solutions District links to the live apps at pharma.qode27.com (Pharmacy store), inventory.qode27.com, and auto.qode27.com. Their screenshots in `public/world/solutions/` were captured from the live sites; refresh them when those apps change.
+
+
+### Construction sites (planned verticals)
+
+Sites Qode27 is planning live in `src/world/construction.ts`. Each entry has a name, description, planned applications, status, visual model (`campus`, `tower`, `depot`, `lab`), position, and optional `progress` / `estimatedLaunch` (leave both unset unless real). Set `enabled: true` to place a site in the world; no scene code changes are needed. The construction model (`engine/construction.ts`) is a lazy chunk, loaded only when a site is enabled. In development, the console warns if an enabled site overlaps a building, crosses a walkway, or does not fit on its island. Finance, Logistics, and AI Innovation Lab are prepared but disabled; they need a description, planned applications, and (for the AI lab) a free position before enabling.
 
 ## Contact form
 

@@ -19,14 +19,14 @@ export type BuildingHandle = {
   dispose: () => void
 }
 
-type Kit = {
+export type Kit = {
   group: THREE.Group
   m: SharedMaterials
   accent: THREE.MeshStandardMaterial
   geometries: THREE.BufferGeometry[]
 }
 
-const box = (kit: Kit, w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0, parent: THREE.Object3D = kit.group) => {
+export const box = (kit: Kit, w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0, parent: THREE.Object3D = kit.group) => {
   const geometry = new THREE.BoxGeometry(w, h, d)
   kit.geometries.push(geometry)
   const mesh = new THREE.Mesh(geometry, mat)
@@ -37,7 +37,7 @@ const box = (kit: Kit, w: number, h: number, d: number, mat: THREE.Material, x =
   return mesh
 }
 
-const cylinder = (kit: Kit, rTop: number, rBottom: number, h: number, mat: THREE.Material, x = 0, y = 0, z = 0, segments = 32, parent: THREE.Object3D = kit.group) => {
+export const cylinder = (kit: Kit, rTop: number, rBottom: number, h: number, mat: THREE.Material, x = 0, y = 0, z = 0, segments = 32, parent: THREE.Object3D = kit.group) => {
   const geometry = new THREE.CylinderGeometry(rTop, rBottom, h, segments)
   kit.geometries.push(geometry)
   const mesh = new THREE.Mesh(geometry, mat)
@@ -49,7 +49,7 @@ const cylinder = (kit: Kit, rTop: number, rBottom: number, h: number, mat: THREE
 }
 
 /** Thin emissive window strips on all four faces of a block, as one instanced mesh. */
-const windowStrips = (kit: Kit, w: number, d: number, y0: number, h: number, perFace: number, parent: THREE.Object3D = kit.group, vertical = true) => {
+export const windowStrips = (kit: Kit, w: number, d: number, y0: number, h: number, perFace: number, parent: THREE.Object3D = kit.group, vertical = true) => {
   const geometry = vertical ? new THREE.BoxGeometry(0.18, h * 0.82, 0.06) : new THREE.BoxGeometry(w * 0.86, 0.18, 0.06)
   kit.geometries.push(geometry)
   const count = vertical ? perFace * 4 : perFace * 2
@@ -89,14 +89,24 @@ const windowStrips = (kit: Kit, w: number, d: number, y0: number, h: number, per
   return strips
 }
 
-const interiorLight = (kit: Kit, y: number, distance = 14) => {
+export const interiorLight = (kit: Kit, y: number, distance = 14) => {
   const light = new THREE.PointLight(palette.teal, 0, distance, 1.6)
   light.position.set(0, y, 0)
   kit.group.add(light)
   return light
 }
 
-type Built = { height: number; roof: THREE.Object3D; roofLift: number; light: THREE.PointLight; animate?: (state: BuildingState) => void }
+export type Built = {
+  height: number
+  roof: THREE.Object3D
+  roofLift: number
+  light: THREE.PointLight
+  animate?: (state: BuildingState) => void
+  /** Where the floating label sits, if not just above the building. */
+  labelHeight?: number
+  /** Extra resources (materials, geometries) owned by this building. */
+  disposables?: { dispose: () => void }[]
+}
 
 function buildHq(kit: Kit): Built {
   const { m } = kit
@@ -350,7 +360,7 @@ function buildShowroom(kit: Kit): Built {
   return { height: 7.4, roof, roofLift: 3, light: interiorLight(kit, 2.4), animate }
 }
 
-/** Phara: a clean pharmacy block with a glowing cross that turns on the roof and a capsule sculpture. */
+/** Pharmacy store: a clean pharmacy block with a glowing cross that turns on the roof and a capsule sculpture. */
 function buildPharmacy(kit: Kit): Built {
   const { m, accent } = kit
   box(kit, 10, 0.4, 9, m.graphite)
@@ -432,7 +442,7 @@ function buildWarehouse(kit: Kit): Built {
   return { height: 6.4, roof, roofLift: 2.8, light: interiorLight(kit, 2.6, 16) }
 }
 
-const builders: Record<BuildingKind, (kit: Kit) => Built> = {
+const builders: Record<Exclude<BuildingKind, 'construction'>, (kit: Kit) => Built> = {
   showroom: buildShowroom,
   pharmacy: buildPharmacy,
   warehouse: buildWarehouse,
@@ -446,10 +456,16 @@ const builders: Record<BuildingKind, (kit: Kit) => Built> = {
 }
 
 export function createBuilding(location: WorldLocation, m: SharedMaterials): BuildingHandle {
+  if (location.kind === 'construction') throw new Error('Construction sites are built by engine/construction.ts')
+  return assembleBuilding(location, m, builders[location.kind])
+}
+
+/** Wraps a builder's output with placement, picking, hover, and the open animation. */
+export function assembleBuilding(location: WorldLocation, m: SharedMaterials, build: (kit: Kit) => Built): BuildingHandle {
   const group = new THREE.Group()
   const accent = createAccentMaterial()
   const kit: Kit = { group, m, accent, geometries: [] }
-  const built = builders[location.kind](kit)
+  const built = build(kit)
 
   const [x, z] = location.position
   group.position.set(x, 0, z)
@@ -478,12 +494,13 @@ export function createBuilding(location: WorldLocation, m: SharedMaterials): Bui
     id: location.id,
     group,
     hit,
-    anchor: new THREE.Vector3(x, built.height + 2.2, z),
+    anchor: new THREE.Vector3(x, built.labelHeight ?? built.height + 2.2, z),
     focus: new THREE.Vector3(x, Math.min(built.height * 0.45, 6), z),
     height: built.height,
     update,
     dispose: () => {
       kit.geometries.forEach((geometry) => geometry.dispose())
+      built.disposables?.forEach((item) => item.dispose())
       accent.dispose()
       group.traverse((object) => {
         const material = (object as THREE.Mesh).material as THREE.Material | undefined

@@ -80,6 +80,14 @@ const glyphs: Record<BuildingKind, ReactNode> = {
       <rect x="-1.6" y="-1.1" width="3.2" height="1" fill={TEAL} />
     </>
   ),
+  construction: (
+    <>
+      <rect x="-4.5" y="-3.5" width="9" height="7" fill="none" stroke={GOLD} strokeWidth="0.4" strokeDasharray="1 0.8" />
+      <rect x="-3" y="-2.3" width="6" height="4" fill={BODY} />
+      <line x1="-4" y1="-3" x2="3.5" y2="-3" stroke={GOLD} strokeWidth="0.5" />
+      <circle cx="-4" cy="-3" r="0.7" fill={GOLD} />
+    </>
+  ),
   warehouse: (
     <>
       <rect x="-6.1" y="-4.7" width="11" height="7" fill={BODY} />
@@ -132,7 +140,7 @@ export default function MapFallback({ current, hovered, onHover, onSelect }: Map
                 }
               }}
             >
-              <circle r={location.radius + 1.4} fill="#1f1f23" stroke={active ? GOLD : 'transparent'} strokeWidth="0.5" />
+              <circle r={location.radius + 1.4} fill="#1f1f23" stroke={active || location.status === 'construction' ? GOLD : 'transparent'} strokeWidth="0.5" strokeDasharray={location.status === 'construction' && !active ? '1.4 1' : undefined} />
               <g transform={`rotate(${-location.rotation})`}>{glyphs[location.kind]}</g>
               <text y={location.radius + 4.2} textAnchor="middle" fontSize="2.6" fontWeight="600" fill={active ? '#ffffff' : '#a3a3a3'} fontFamily="Geist, sans-serif">
                 {location.short}

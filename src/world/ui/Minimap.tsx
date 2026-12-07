@@ -61,7 +61,7 @@ export default function Minimap({ subscribe, current, visited, onSelect, classNa
               }
             }}
           >
-            <circle cx={location.position[0]} cy={location.position[1]} r={active ? 5 : 4} fill={active ? '#d6b56a' : '#1f1f23'} stroke={visited.has(location.id) ? '#2ec4b0' : '#c9a14a'} strokeWidth="0.8" />
+            <circle cx={location.position[0]} cy={location.position[1]} r={active ? 5 : 4} fill={active ? '#d6b56a' : '#1f1f23'} stroke={visited.has(location.id) ? '#2ec4b0' : '#c9a14a'} strokeWidth="0.8" strokeDasharray={location.status === 'construction' ? '1.6 1.2' : undefined} />
             <circle cx={location.position[0]} cy={location.position[1]} r="8" fill="transparent" />
           </g>
         )

@@ -3,7 +3,7 @@ import { motion as Motion, useReducedMotion } from 'framer-motion'
 import { PiArrowLeft, PiCaretLeft, PiCaretRight } from 'react-icons/pi'
 import type { LocationId, WorldLocation } from '../locations'
 import { worldLocations } from '../locations'
-import { interiors } from './interiors/registry'
+import { renderInterior } from './interiors/registry'
 
 type InteriorPanelProps = {
   location: WorldLocation
@@ -80,7 +80,7 @@ export default function InteriorPanel({ location, onClose, onNavigate }: Interio
       </header>
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain px-6 py-10 sm:px-10">
-        {interiors[location.id]()}
+        {renderInterior(location.id)}
         <div className="mt-16 flex items-center justify-between border-t border-white/10 pt-6 text-sm">
           <button type="button" onClick={() => onNavigate(prev.id)} className="inline-flex items-center gap-2 text-white/70 transition-colors duration-300 hover:text-white">
             <PiCaretLeft aria-hidden="true" /> {prev.name}

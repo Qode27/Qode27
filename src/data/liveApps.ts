@@ -23,8 +23,8 @@ export type LiveApp = {
 export const liveApps: LiveApp[] = [
   {
     slug: 'pharma',
-    brand: 'Phara',
-    name: 'Online pharmacy store',
+    brand: 'Pharmacy store',
+    name: 'Online pharmacy',
     url: 'https://pharma.qode27.com',
     domain: 'pharma.qode27.com',
     category: 'Healthcare · Ecommerce',
@@ -37,7 +37,7 @@ export const liveApps: LiveApp[] = [
       'Cart and customer login',
     ],
     screenshot: '/world/solutions/pharma-desktop.webp',
-    cta: 'Explore Phara demo',
+    cta: 'Explore Pharmacy store demo',
     icon: PiPill,
   },
   {

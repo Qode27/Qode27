@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { PiArrowBendUpLeft, PiCheck, PiCompass, PiCube, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
+import { PiArrowBendUpLeft, PiCheck, PiCompass, PiCube, PiHardHat, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
 import type { WorldPhase } from '../engine/WorldEngine'
 import type { LocationId } from '../locations'
 import { locationById, worldLocations } from '../locations'
@@ -47,7 +47,7 @@ export default function WorldHud(props: WorldHudProps) {
                 <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#2ec4b0]" /> Travelling to
               </span>
             ) : location ? (
-              location.district
+              `${location.district}${location.status === 'construction' ? ' · Under construction' : ''}`
             ) : (
               'World overview'
             )}
@@ -130,12 +130,14 @@ export default function WorldHud(props: WorldHudProps) {
                   onMouseEnter={() => onHover(item.id)}
                   onMouseLeave={() => onHover(null)}
                   aria-current={active ? 'location' : undefined}
-                  title={`${index + 1}. ${item.name}`}
+                  title={`${index + 1}. ${item.name}${item.status === 'construction' ? ' (under construction)' : ''}`}
                   className={`inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg px-3 active:scale-[0.97] lg:h-10 text-sm font-medium transition-colors duration-300 ${
                     active ? 'bg-white text-black' : 'text-white/80 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
-                  {visited.has(item.id) ? (
+                  {item.status === 'construction' ? (
+                    <PiHardHat aria-label="under construction" className={active ? 'text-black/60' : 'text-[#d6b56a]'} />
+                  ) : visited.has(item.id) ? (
                     <PiCheck aria-label="visited" className={active ? 'text-black/60' : 'text-[#2ec4b0]'} />
                   ) : (
                     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#d6b56a]" />

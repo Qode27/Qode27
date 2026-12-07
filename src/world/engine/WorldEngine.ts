@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { islands, type LocationId, type WorldLocation } from '../locations'
+import { islands, validateConstructionPlacement, type LocationId, type WorldLocation } from '../locations'
 import { createBuilding, type BuildingHandle } from './buildings'
 import { applyPose, easeInOutCubic, easeOutQuint, lerpPose, poseFromCamera, type CameraPose } from './cameraRig'
 import { createEnvironment, ISLAND_RADIUS, type Environment } from './environment'
@@ -160,8 +160,15 @@ export class WorldEngine {
     await yieldTask()
     this.events.onProgress?.(45)
 
+    // Construction sites live in their own chunk, fetched only when one is enabled.
+    const construction = this.locations.some((location) => location.kind === 'construction') ? await import('./construction') : null
+    if (import.meta.env.DEV && construction) {
+      validateConstructionPlacement().forEach((problem) => console.warn(`[world] Construction site placement: ${problem}`))
+    }
+
     for (const [index, location] of this.locations.entries()) {
-      const building = createBuilding(location, this.materials)
+      const building =
+        location.kind === 'construction' && construction ? construction.createConstructionSite(location, this.materials) : createBuilding(location, this.materials)
       this.buildings.set(location.id, building)
       this.scene.add(building.group, building.hit)
       this.hitTargets.push(building.hit)

@@ -3,9 +3,14 @@
  * Positions are world units on the ground plane (x, z). The main island has radius 36; the
  * Solutions District islet sits beyond a bridge to the east.
  */
-export type BuildingKind = 'hq' | 'hospital' | 'campus' | 'arcade' | 'labs' | 'gallery' | 'comms' | 'showroom' | 'pharmacy' | 'warehouse'
+import { enabledConstructionSites, type ConstructionSiteId } from './construction'
 
-export type LocationId = 'hq' | 'hms' | 'hrms' | 'products' | 'labs' | 'showcase' | 'comms' | 'pharma' | 'inventory' | 'auto'
+export type BuildingKind = 'hq' | 'hospital' | 'campus' | 'arcade' | 'labs' | 'gallery' | 'comms' | 'showroom' | 'pharmacy' | 'warehouse' | 'construction'
+
+/** Finished buildings: products and places that exist today. */
+export type BaseLocationId = 'hq' | 'hms' | 'hrms' | 'products' | 'labs' | 'showcase' | 'comms' | 'pharma' | 'inventory' | 'auto'
+
+export type LocationId = BaseLocationId | ConstructionSiteId
 
 export type IslandId = 'main' | 'solutions'
 
@@ -26,9 +31,11 @@ export type WorldLocation = {
   /** Short label for the dock and minimap. */
   short: string
   island: IslandId
+  /** Construction sites are planned verticals, not finished products. */
+  status?: 'complete' | 'construction'
 }
 
-export const worldLocations: WorldLocation[] = [
+const finishedLocations: WorldLocation[] = [
   {
     id: 'hq',
     name: 'Qode27 Headquarters',
@@ -122,7 +129,7 @@ export const worldLocations: WorldLocation[] = [
   },
   {
     id: 'pharma',
-    name: 'Phara pharmacy',
+    name: 'Pharmacy store',
     district: 'Solutions district',
     purpose: 'An online pharmacy store, live at pharma.qode27.com.',
     kind: 'pharmacy',
@@ -130,7 +137,7 @@ export const worldLocations: WorldLocation[] = [
     rotation: 35,
     viewAzimuth: 30,
     radius: 5.5,
-    short: 'Phara',
+    short: 'Pharmacy store',
     island: 'solutions',
   },
   {
@@ -160,6 +167,24 @@ export const worldLocations: WorldLocation[] = [
     island: 'solutions',
   },
 ]
+
+/** Enabled construction sites join the world as ordinary, enterable locations. */
+const constructionLocations: WorldLocation[] = enabledConstructionSites.map((site) => ({
+  id: site.id,
+  name: site.name,
+  district: site.district,
+  purpose: site.description,
+  kind: 'construction',
+  position: site.position,
+  rotation: site.rotation,
+  viewAzimuth: site.viewAzimuth,
+  radius: site.radius,
+  short: site.short,
+  island: site.island,
+  status: 'construction',
+}))
+
+export const worldLocations: WorldLocation[] = [...finishedLocations, ...constructionLocations]
 
 export type Island = { id: IslandId; name: string; center: [number, number]; radius: number }
 
@@ -197,4 +222,35 @@ export function mapViewBox(padding = 4) {
   const minZ = Math.min(...islands.map((island) => island.center[1] - island.radius)) - padding
   const maxZ = Math.max(...islands.map((island) => island.center[1] + island.radius)) + padding
   return `${minX} ${minZ} ${maxX - minX} ${maxZ - minZ}`
+}
+
+/**
+ * Development guard for new construction sites: warns when an enabled site overlaps another
+ * building's plaza, crosses a walkway, or does not fit on its island.
+ */
+export function validateConstructionPlacement() {
+  const problems: string[] = []
+  const paths = worldPaths()
+  constructionLocations.forEach((site) => {
+    const [x, z] = site.position
+    const plaza = site.radius + 1.4
+    const island = islands.find((item) => item.id === site.island)
+    if (island && Math.hypot(x - island.center[0], z - island.center[1]) + plaza > island.radius) problems.push(`${site.id} does not fit on island "${island.id}"`)
+    worldLocations.forEach((other) => {
+      if (other.id === site.id) return
+      if (Math.hypot(x - other.position[0], z - other.position[1]) < plaza + other.radius + 1.4) problems.push(`${site.id} overlaps ${other.id}`)
+    })
+    paths.forEach(({ from: [ax, az], to: [bx, bz] }) => {
+      if ((bx === x && bz === z) || (ax === x && az === z)) return
+      const dx = bx - ax
+      const dz = bz - az
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+      if (Math.hypot(x - (ax + t * dx), z - (az + t * dz)) < plaza + 0.9) problems.push(`${site.id} sits on a walkway`)
+    })
+  })
+  constructionLocations.forEach((site) => {
+    const config = enabledConstructionSites.find((item) => item.id === site.id)
+    if (config && (!config.description || config.applications.length === 0)) problems.push(`${site.id} is enabled without a description or planned applications`)
+  })
+  return problems
 }
