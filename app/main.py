@@ -23,6 +23,7 @@ from pages.business import render as render_business
 from pages.education import render as render_education
 from pages.home import render as render_home
 from pages.jobs import render as render_jobs
+from pages.auto_apply import render as render_auto_apply
 from pages.ui_kit import route_url
 
 
@@ -30,6 +31,7 @@ TAB_RENDERERS = {
     "Home": render_home,
     "Education": render_education,
     "Jobs": render_jobs,
+    "Auto Apply": render_auto_apply,
     "Business": render_business,
 }
 
@@ -37,6 +39,7 @@ TAB_TITLES: Dict[str, str] = {
     "Home": "Kansalt | Premium Consulting Platform",
     "Education": "Kansalt Education | Global University Discovery",
     "Jobs": "Kansalt Jobs | Smart Job Aggregator Dashboard",
+    "Auto Apply": "Kansalt | Auto Apply",
     "Business": "Kansalt Business | App Store and Technology Advisory",
 }
 
@@ -44,6 +47,7 @@ TAB_DESCRIPTIONS: Dict[str, str] = {
     "Home": "Kansalt is a global consulting and technology platform connecting education, jobs, and business growth workflows.",
     "Education": "Search universities by rank, budget, and scholarship to plan your study abroad strategy.",
     "Jobs": "Find role-matched opportunities through a clean card-based dashboard with skills, location, and date filters.",
+    "Auto Apply": "Automatically apply to matching jobs with an ATS-tailored resume.",
     "Business": "Explore business solutions and an app-store style catalog with admin-managed application onboarding.",
 }
 
@@ -73,6 +77,7 @@ def _render_navbar(active_tab: str) -> None:
         ("Home", route_url("Home")),
         ("Education", route_url("Education")),
         ("Jobs", route_url("Jobs")),
+        ("Auto Apply", route_url("Auto Apply")),
         ("Business", route_url("Business")),
         ("About", route_url("Home", "about")),
         ("Contact", route_url("Home", "contact")),
