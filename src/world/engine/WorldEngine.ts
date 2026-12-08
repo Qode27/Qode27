@@ -1,18 +1,23 @@
 import * as THREE from 'three'
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { islands, validateConstructionPlacement, type LocationId, type WorldLocation } from '../locations'
+import { CITY, districtLabelPoint, districts, type DistrictId } from '../city'
+import { validateCityPlan, type LocationId, type WorldLocation } from '../locations'
 import { createBuilding, type BuildingHandle } from './buildings'
 import { applyPose, easeInOutCubic, easeOutQuint, lerpPose, poseFromCamera, type CameraPose } from './cameraRig'
-import { createEnvironment, ISLAND_RADIUS, type Environment } from './environment'
+import { CITY_RADIUS, createEnvironment, type Environment } from './environment'
 import { createSharedMaterials, palette, type SharedMaterials } from './materials'
 
 export type WorldPhase = 'loading' | 'overview' | 'flying' | 'focused' | 'entering' | 'inside' | 'exiting'
 
 export type LabelFrame = { id: LocationId; x: number; y: number; visible: boolean; depth: number }
 
+export type DistrictLabelFrame = { id: DistrictId; x: number; y: number; visible: boolean }
+
 export type FrameInfo = {
   labels: LabelFrame[]
+  /** District names, pinned to the outer middle of each district. */
+  districts: DistrictLabelFrame[]
   /** Camera target on the ground plane, and the direction the camera looks from. */
   target: { x: number; z: number }
   azimuth: number
@@ -33,7 +38,7 @@ export type EngineOptions = { quality: 'high' | 'low'; reducedMotion: boolean }
 type Tween = { start: number; duration: number; step: (t: number) => void; resolve: () => void }
 
 const MIN_DISTANCE = 14
-const MAX_DISTANCE = 300
+const MAX_DISTANCE = 420
 /** Yield to the browser between build steps. A macrotask (not rAF) so background tabs keep building. */
 const yieldTask = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 const FRAME_BUDGET_MS = 1000 / 60
@@ -125,7 +130,7 @@ export class WorldEngine {
     this.events.onProgress?.(10)
 
     this.scene.background = palette.void.clone()
-    this.scene.fog = new THREE.Fog(palette.void, 220, 560)
+    this.scene.fog = new THREE.Fog(palette.void, 320, 900)
     const pmrem = new THREE.PMREMGenerator(this.renderer)
     const room = new RoomEnvironment()
     this.scene.environment = pmrem.fromScene(room, 0.04).texture
@@ -137,14 +142,13 @@ export class WorldEngine {
 
     this.scene.add(new THREE.HemisphereLight(0xcfd8d6, 0x0b0b0c, 0.55))
     const sun = new THREE.DirectionalLight(0xfff1dc, 2.2)
-    // Aim the sun at the middle of all islands so one shadow map covers the whole world.
-    const worldCenter = islands.reduce((acc, { center }) => [acc[0] + center[0] / islands.length, acc[1] + center[1] / islands.length], [0, 0])
-    sun.position.set(worldCenter[0] + 40, 60, worldCenter[1] + 30)
-    sun.target.position.set(worldCenter[0], 0, worldCenter[1])
+    // The sun aims at the city centre so one shadow map covers the whole city.
+    sun.position.set(50, 80, 38)
+    sun.target.position.set(0, 0, 0)
     sun.castShadow = quality === 'high'
     sun.shadow.mapSize.set(2048, 2048)
-    const s = ISLAND_RADIUS + 34
-    Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 200 })
+    const s = CITY_RADIUS + 6
+    Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 10, far: 260 })
     sun.shadow.bias = -0.0006
     this.scene.add(sun, sun.target)
     this.sun = sun
@@ -162,9 +166,7 @@ export class WorldEngine {
 
     // Construction sites live in their own chunk, fetched only when one is enabled.
     const construction = this.locations.some((location) => location.kind === 'construction') ? await import('./construction') : null
-    if (import.meta.env.DEV && construction) {
-      validateConstructionPlacement().forEach((problem) => console.warn(`[world] Construction site placement: ${problem}`))
-    }
+    if (import.meta.env.DEV) validateCityPlan().forEach((problem) => console.warn(`[world] City plan: ${problem}`))
 
     for (const [index, location] of this.locations.entries()) {
       const building =
@@ -241,7 +243,7 @@ export class WorldEngine {
     const from = poseFromCamera(this.camera, this.controls.target)
     const exterior = this.exteriorPose(building, location)
     const travel = from.target.distanceTo(exterior.target)
-    // Longer trips take longer and arc higher, so the camera rises over the island instead of skimming roofs.
+    // Longer trips take longer and arc higher, so the camera rises over the city instead of skimming roofs.
     const duration = THREE.MathUtils.clamp(700 + travel * 14, 850, 1700)
     const lift = travel < 8 ? travel * 0.3 : Math.min(24, 4 + travel * 0.3)
     await this.animateCamera(exterior, duration, lift)
@@ -275,7 +277,7 @@ export class WorldEngine {
     this.setPhase('overview', null)
   }
 
-  /** Return to the elevated view of the whole island. */
+  /** Return to the elevated view of the whole city. */
   async overview() {
     const token = ++this.token
     this.renderSuspended = false
@@ -308,38 +310,18 @@ export class WorldEngine {
     this.events.onPhase?.(phase, id)
   }
 
-  /** Frames every island for the current aspect ratio, as seen from the overview direction. */
+  /** Frames the whole city for the current aspect ratio, seen from Headquarters' front. */
   private overviewPose(): CameraPose {
     const aspect = this.camera.aspect || 1
-    // Lay the islands out along the screen's long axis: side by side on landscape, stacked on portrait.
-    const [a, b] = islands
-    const dx = b ? b.center[0] - a.center[0] : 1
-    const dz = b ? b.center[1] - a.center[1] : 0
-    const length = Math.hypot(dx, dz) || 1
-    const azimuth = aspect >= 1 ? Math.atan2(-dz / length, dx / length) : Math.atan2(-dx / length, -dz / length)
+    const azimuth = Math.PI / 4
     const halfV = THREE.MathUtils.degToRad(this.camera.fov / 2)
     const halfH = Math.atan(Math.tan(halfV) * aspect)
-    // Screen axes on the ground plane for this azimuth.
-    const right = new THREE.Vector2(Math.cos(azimuth), -Math.sin(azimuth))
-    const depth = new THREE.Vector2(-Math.sin(azimuth), -Math.cos(azimuth))
-    let minR = Infinity
-    let maxR = -Infinity
-    let minD = Infinity
-    let maxD = -Infinity
-    islands.forEach(({ center: [x, z], radius }) => {
-      const r = x * right.x + z * right.y
-      const d = x * depth.x + z * depth.y
-      minR = Math.min(minR, r - radius)
-      maxR = Math.max(maxR, r + radius)
-      minD = Math.min(minD, d - radius)
-      maxD = Math.max(maxD, d + radius)
-    })
-    const midR = (minR + maxR) / 2
-    const midD = (minD + maxD) / 2
-    const target = new THREE.Vector3(right.x * midR + depth.x * midD, 0, right.y * midR + depth.y * midD)
+    // On narrow screens let the outer edge run off the sides rather than shrinking the city to a speck.
+    const halfWidth = aspect < 0.8 ? CITY.radius * 0.8 : CITY.radius
+    const target = new THREE.Vector3(0, 0, 0)
     // Seen from above at an angle, depth is foreshortened, so it needs less vertical room.
-    const fitWidth = ((maxR - minR) / 2 + 4) / Math.tan(halfH)
-    const fitHeight = (((maxD - minD) / 2 + 4) * 0.78) / Math.tan(halfV)
+    const fitWidth = (halfWidth + 4) / Math.tan(halfH)
+    const fitHeight = ((CITY.radius + 4) * 0.78) / Math.tan(halfV)
     const distance = THREE.MathUtils.clamp(Math.max(fitWidth, fitHeight) * 1.04, 70, MAX_DISTANCE)
     return { target, azimuth, polar: 0.95, distance }
   }
@@ -356,26 +338,16 @@ export class WorldEngine {
   }
 
   /**
-   * Elastic bounds: if the view drifts past the islands it eases back over land a little each
+   * Elastic bounds: if the view drifts past the city edge it eases back over land a little each
    * frame, instead of snapping, so panning near the edge feels soft rather than blocked.
    */
   private applySoftBounds(dt: number) {
     const target = this.controls.target
-    const inside = islands.some(({ center: [x, z], radius }) => Math.hypot(target.x - x, target.z - z) <= radius - 2)
-    if (inside) return
-    let best: { x: number; z: number; d: number } | null = null
-    islands.forEach(({ center: [x, z], radius }) => {
-      const dx = target.x - x
-      const dz = target.z - z
-      const length = Math.hypot(dx, dz) || 1
-      const limit = radius - 2
-      const px = x + (dx / length) * limit
-      const pz = z + (dz / length) * limit
-      const d = Math.hypot(target.x - px, target.z - pz)
-      if (!best || d < best.d) best = { x: px, z: pz, d }
-    })
-    if (!best) return
-    const { x, z } = best
+    const fromCenter = Math.hypot(target.x, target.z)
+    const limit = CITY.radius - 2
+    if (fromCenter <= limit) return
+    const x = (target.x / fromCenter) * limit
+    const z = (target.z / fromCenter) * limit
     const k = this.options.reducedMotion ? 1 : 1 - Math.exp(-dt * 7)
     const dx = (x - target.x) * k
     const dz = (z - target.z) * k
@@ -648,7 +620,13 @@ export class WorldEngine {
       const visible = this.projected.z < 1 && Math.abs(this.projected.x) < 1.1 && Math.abs(this.projected.y) < 1.1
       labels.push({ id, x: (this.projected.x * 0.5 + 0.5) * width, y: (-this.projected.y * 0.5 + 0.5) * height, visible, depth: this.projected.z })
     })
+    const districtLabels: DistrictLabelFrame[] = districts.map((district) => {
+      const [x, z] = districtLabelPoint(district)
+      this.projected.set(x, 0.5, z).project(this.camera)
+      const visible = this.projected.z < 1 && Math.abs(this.projected.x) < 1 && Math.abs(this.projected.y) < 1
+      return { id: district.id, x: (this.projected.x * 0.5 + 0.5) * width, y: (-this.projected.y * 0.5 + 0.5) * height, visible }
+    })
     const pose = poseFromCamera(this.camera, this.controls.target)
-    this.events.onFrame({ labels, target: { x: pose.target.x, z: pose.target.z }, azimuth: pose.azimuth, distance: pose.distance })
+    this.events.onFrame({ labels, districts: districtLabels, target: { x: pose.target.x, z: pose.target.z }, azimuth: pose.azimuth, distance: pose.distance })
   }
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { BuildingKind, LocationId } from '../locations'
-import { bridge, islands, mapViewBox, worldLocations, worldPaths } from '../locations'
+import { mapViewBox, worldLocations } from '../locations'
+import CityGround from './CityGround'
 
 type MapFallbackProps = {
   current: LocationId | null
@@ -100,23 +101,13 @@ const glyphs: Record<BuildingKind, ReactNode> = {
 }
 
 const viewBox = mapViewBox()
-const paths = worldPaths()
 
 /** The same world as a flat map, for devices without WebGL or visitors who prefer it. */
 export default function MapFallback({ current, hovered, onHover, onSelect }: MapFallbackProps) {
   return (
     <div className="absolute inset-0 flex items-center justify-center bg-[#050506] px-4 pb-24 pt-40 sm:pb-24 sm:pt-28">
-      <svg viewBox={viewBox} className="h-full max-h-[80vh] w-full max-w-4xl" role="group" aria-label="Map of the Qode27 world">
-        {islands.map((island) => (
-          <circle key={island.id} cx={island.center[0]} cy={island.center[1]} r={island.radius} fill="#18181b" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.4" />
-        ))}
-        <line x1={bridge.from[0]} y1={bridge.from[1]} x2={bridge.to[0]} y2={bridge.to[1]} stroke={GOLD} strokeOpacity="0.8" strokeWidth="2.6" />
-        {paths.map(({ from, to }, index) => (
-          <line key={index} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#2a2a2f" strokeWidth="1.8" />
-        ))}
-        <text x={islands[1].center[0]} y={islands[1].center[1] - islands[1].radius - 1.2} textAnchor="middle" fontSize="2.4" fill="#2ec4b0" fontFamily="Geist Mono, monospace">
-          Solutions district
-        </text>
+      <svg viewBox={viewBox} className="h-full max-h-[80vh] w-full max-w-4xl" role="group" aria-label="Map of the Qode27 city">
+        <CityGround detail />
         {worldLocations.map((location) => {
           const active = hovered === location.id || current === location.id
           const [x, z] = location.position

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { PiArrowRight, PiHardHat } from 'react-icons/pi'
+import { districts, type DistrictId } from '../city'
 import type { LocationId } from '../locations'
 import { worldLocations } from '../locations'
 import type { Subscribe } from './frameBus'
@@ -18,6 +19,7 @@ type WorldLabelsProps = {
  */
 export default function WorldLabels({ subscribe, hovered, hidden, onHover, onSelect }: WorldLabelsProps) {
   const refs = useRef(new Map<LocationId, HTMLButtonElement>())
+  const districtRefs = useRef(new Map<DistrictId, HTMLSpanElement>())
   const hoveredRef = useRef(hovered)
   useEffect(() => {
     hoveredRef.current = hovered
@@ -60,6 +62,18 @@ export default function WorldLabels({ subscribe, hovered, hidden, onHover, onSel
         element.style.pointerEvents = show ? 'auto' : 'none'
         element.style.zIndex = String(Math.round((1 - label.depth) * 1000) + (label.id === hoveredRef.current ? 2000 : 0))
       })
+      // District names show from overview height and give way to any building label they would cover.
+      const showDistricts = frame.distance > 110
+      frame.districts.forEach((label) => {
+        const element = districtRefs.current.get(label.id)
+        if (!element) return
+        const w = element.offsetWidth
+        const h = element.offsetHeight
+        const box = { x: label.x - w / 2, y: label.y - h / 2, w, h }
+        const overlaps = placed.some((other) => box.x < other.x + other.w && box.x + box.w > other.x && box.y < other.y + other.h && box.y + box.h > other.y)
+        element.style.transform = `translate3d(${Math.round(label.x)}px, ${Math.round(label.y)}px, 0) translate(-50%, -50%)`
+        element.style.opacity = showDistricts && label.visible && !overlaps ? '1' : '0'
+      })
     })
     return () => {
       unsubscribe()
@@ -69,6 +83,19 @@ export default function WorldLabels({ subscribe, hovered, hidden, onHover, onSel
 
   return (
     <div className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${hidden ? 'opacity-0' : 'opacity-100'}`} aria-hidden={hidden}>
+      {districts.map((district) => (
+        <span
+          key={district.id}
+          ref={(element) => {
+            if (element) districtRefs.current.set(district.id, element)
+            else districtRefs.current.delete(district.id)
+          }}
+          aria-hidden="true"
+          className="mono absolute left-0 top-0 whitespace-nowrap rounded-sm px-2 py-0.5 text-xs uppercase tracking-widest text-[#2ec4b0]/90 opacity-0 transition-opacity duration-500 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]"
+        >
+          {district.id === 'cbd' ? 'Central business district' : `${district.label} district`}
+        </span>
+      ))}
       {worldLocations.map((location, index) => {
         const active = hovered === location.id
         const building = location.status === 'construction'

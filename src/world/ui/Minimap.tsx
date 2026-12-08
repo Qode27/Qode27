@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { LocationId } from '../locations'
-import { bridge, islands, mapViewBox, worldLocations, worldPaths } from '../locations'
+import { mapViewBox, worldLocations } from '../locations'
+import CityGround from './CityGround'
 import type { Subscribe } from './frameBus'
 
 type MinimapProps = {
@@ -11,10 +12,9 @@ type MinimapProps = {
   className?: string
 }
 
-const viewBox = mapViewBox()
-const paths = worldPaths()
+const viewBox = mapViewBox(2)
 
-/** Top-down map of the island. Dots travel to buildings; the wedge shows where the camera is looking. */
+/** Top-down map of the city. Dots travel to buildings; the wedge shows where the camera is looking. */
 export default function Minimap({ subscribe, current, visited, onSelect, className = '' }: MinimapProps) {
   const markerRef = useRef<SVGGElement>(null)
 
@@ -31,13 +31,7 @@ export default function Minimap({ subscribe, current, visited, onSelect, classNa
 
   return (
     <svg viewBox={viewBox} className={className} role="group" aria-label="Minimap of the Qode27 world">
-      {islands.map((island) => (
-        <circle key={island.id} cx={island.center[0]} cy={island.center[1]} r={island.radius} fill="#121214" stroke="#c9a14a" strokeOpacity="0.6" strokeWidth="0.6" />
-      ))}
-      <line x1={bridge.from[0]} y1={bridge.from[1]} x2={bridge.to[0]} y2={bridge.to[1]} stroke="#c9a14a" strokeOpacity="0.7" strokeWidth="2" />
-      {paths.map(({ from, to }, index) => (
-        <line key={index} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#3a3a40" strokeWidth="1.2" />
-      ))}
+      <CityGround />
       {subscribe ? (
         <g ref={markerRef} aria-hidden="true">
           <path d="M0 0 L10 -5 L10 5 Z" fill="#2ec4b0" fillOpacity="0.25" />

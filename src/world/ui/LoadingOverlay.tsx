@@ -1,6 +1,6 @@
 import { BrandGlyph } from '../../components/ui/BrandMark'
 
-/** Shown while the 3D chunk downloads and the island is assembled. */
+/** Shown while the 3D chunk downloads and the city is assembled. */
 export default function LoadingOverlay({ progress, visible }: { progress: number; visible: boolean }) {
   return (
     <div

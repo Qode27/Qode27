@@ -5,10 +5,10 @@
  * Rules for this file:
  * - Planned applications are concepts, not launched products. The UI labels them as planned.
  * - Leave `progress` and `estimatedLaunch` unset unless there is a real, approved figure or date.
- * - Positions share the islands with finished buildings. In development, an enabled site that
- *   overlaps a building, crosses a walkway, or hangs off its island logs a warning.
+ * - Disabled sites hold a future development plot in their district. In development, an enabled
+ *   site that overlaps a building, crosses a road, or hangs off the city edge logs a warning.
  */
-import type { IslandId } from './locations'
+import type { DistrictId } from './city'
 
 export type ConstructionSiteId = 'education' | 'finance' | 'logistics' | 'ai-lab'
 
@@ -31,9 +31,10 @@ export type ConstructionSite = {
   status: ConstructionStatus
   model: ConstructionModel
   position: [number, number]
-  island: IslandId
-  rotation: number
-  viewAzimuth: number
+  districtId: DistrictId
+  /** Optional. By default the site faces its district square and the camera looks at it from the street. */
+  rotation?: number
+  viewAzimuth?: number
   radius: number
   /** Optional 0 to 100. Leave unset unless the figure is real. */
   progress?: number
@@ -52,7 +53,7 @@ export const constructionSites: ConstructionSite[] = [
     enabled: true,
     name: 'Qode27 Education',
     short: 'Education',
-    district: 'Education district',
+    district: 'Innovation and future district',
     description: 'Building digital learning experiences and technology solutions for the education ecosystem.',
     applications: [
       { name: 'Learning Management System (LMS)', description: 'Course management, lessons and learning activities.' },
@@ -62,10 +63,8 @@ export const constructionSites: ConstructionSite[] = [
     ],
     status: 'under-construction',
     model: 'campus',
-    position: [-12, 26],
-    island: 'main',
-    rotation: 20,
-    viewAzimuth: -10,
+    position: [-39.1, -29.8],
+    districtId: 'innovation',
     radius: 5.5,
   },
   // Prepared but not shown. Fill in the description and planned applications before enabling.
@@ -74,15 +73,13 @@ export const constructionSites: ConstructionSite[] = [
     enabled: false,
     name: 'Qode27 Finance',
     short: 'Finance',
-    district: 'Finance district',
+    district: 'Innovation and future district',
     description: '',
     applications: [],
     status: 'under-construction',
     model: 'tower',
-    position: [-29, -1],
-    island: 'main',
-    rotation: 90,
-    viewAzimuth: -80,
+    position: [-26.5, -42.4],
+    districtId: 'innovation',
     radius: 5,
   },
   {
@@ -90,15 +87,13 @@ export const constructionSites: ConstructionSite[] = [
     enabled: false,
     name: 'Qode27 Logistics',
     short: 'Logistics',
-    district: 'Logistics district',
+    district: 'Innovation and future district',
     description: '',
     applications: [],
     status: 'under-construction',
     model: 'depot',
-    position: [-12, -25],
-    island: 'main',
-    rotation: -20,
-    viewAzimuth: -30,
+    position: [-12.1, -48.5],
+    districtId: 'innovation',
     radius: 5,
   },
   {
@@ -106,16 +101,13 @@ export const constructionSites: ConstructionSite[] = [
     enabled: false,
     name: 'AI Innovation Lab',
     short: 'AI Lab',
-    district: 'Innovation quarter',
+    district: 'Innovation and future district',
     description: '',
     applications: [],
     status: 'under-construction',
     model: 'lab',
-    // No free plot is left on the current islands; pick a position (or add an islet) before enabling.
-    position: [25, -22],
-    island: 'main',
-    rotation: 0,
-    viewAzimuth: 40,
+    position: [3.5, -49.9],
+    districtId: 'innovation',
     radius: 5,
   },
 ]

@@ -9,7 +9,7 @@ export default function ShowcaseInterior() {
     <Rooms>
       <Room label="Main gallery" title="Products running in production.">
         <p className="text-base text-[var(--color-muted)]">
-          Each monolith outside stands for one of these live apps. Each has its own building in the Solutions District, across the bridge.
+          Each monolith outside stands for one of these live apps. Each has its own building in the city: the Pharmacy store and Inventory in the Pharmaceutical district, and Auto in the Automotive district.
         </p>
         <ul className="mt-6 grid gap-3">
           {liveApps.map((app) => (

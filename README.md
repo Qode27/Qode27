@@ -28,23 +28,24 @@ The site intentionally shows **no pricing**. Conversion is through consultation 
 
 | Path | Responsibility |
 | --- | --- |
-| `locations.ts` | Data-driven config: buildings, islands, bridge, walkways |
+| `city.ts` | City plan: boundary, ring road, six districts, gates, park, lawns |
+| `locations.ts` | Data-driven config: buildings, roads, future plots, plan validation |
 | `engine/WorldEngine.ts` | three.js scene, MapControls (pan, zoom, rotate, pinch), picking, camera tweens, enter/exit state machine |
 | `engine/buildings.ts` | Procedural buildings, each with a lifting roof, interior light, and hover glow |
-| `engine/environment.ts` | Islands, bridge, plazas, walkways, lamps, instanced trees, particles, data pulses |
+| `engine/environment.ts` | One landmass, district sectors, ring road, avenues, gates, hedges, plots, plazas, lamps, trees, particles, data pulses |
 | `ui/WorldExperience.tsx` | Orchestration. The `?at=<location>` URL parameter decides which building is open, so deep links and the back button work |
 | `ui/WorldHud.tsx`, `Minimap.tsx`, `WorldLabels.tsx` | Location indicator, dock, zoom, minimap, keyboard-accessible building labels |
 | `ui/InteriorPanel.tsx`, `ui/interiors/` | Building interiors, built from the existing data files |
 | `ui/MapFallback.tsx` | 2D map used without WebGL, after a lost context, or by choice |
 
-To add a building: add a location in `locations.ts`, a builder for its `kind` in `engine/buildings.ts`, a glyph in `MapFallback.tsx`, and an interior in `ui/interiors/registry.ts`.
+To add a building: add a location in `locations.ts` (with its `districtId`; position it so the dev console reports no city plan warnings), a builder for its `kind` in `engine/buildings.ts`, a glyph in `MapFallback.tsx`, and an interior in `ui/interiors/registry.ts`.
 
-The Solutions District links to the live apps at pharma.qode27.com (Pharmacy store), inventory.qode27.com, and auto.qode27.com. Their screenshots in `public/world/solutions/` were captured from the live sites; refresh them when those apps change.
+The Pharmaceutical district (Pharmacy store at pharma.qode27.com, Inventory at inventory.qode27.com) and the Automotive district (auto.qode27.com) link to the live apps. Their screenshots in `public/world/solutions/` were captured from the live sites; refresh them when those apps change.
 
 
 ### Construction sites (planned verticals)
 
-Sites Qode27 is planning live in `src/world/construction.ts`. Each entry has a name, description, planned applications, status, visual model (`campus`, `tower`, `depot`, `lab`), position, and optional `progress` / `estimatedLaunch` (leave both unset unless real). Set `enabled: true` to place a site in the world; no scene code changes are needed. The construction model (`engine/construction.ts`) is a lazy chunk, loaded only when a site is enabled. In development, the console warns if an enabled site overlaps a building, crosses a walkway, or does not fit on its island. Finance, Logistics, and AI Innovation Lab are prepared but disabled; they need a description, planned applications, and (for the AI lab) a free position before enabling.
+Sites Qode27 is planning live in `src/world/construction.ts`. Each entry has a name, description, planned applications, status, visual model (`campus`, `tower`, `depot`, `lab`), district, position, and optional `progress` / `estimatedLaunch` (leave both unset unless real). Set `enabled: true` to place a site in the world; no scene code changes are needed. The construction model (`engine/construction.ts`) is a lazy chunk, loaded only when a site is enabled. In development, the console warns if an enabled site overlaps a building, crosses a road, or does not fit inside the city. Finance, Logistics, and AI Innovation Lab are prepared but disabled: each holds an unnamed future plot in the Innovation and future district, and needs a description and planned applications before enabling.
 
 ## Contact form
 

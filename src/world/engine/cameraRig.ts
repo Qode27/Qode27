@@ -37,7 +37,7 @@ export function applyPose(camera: THREE.PerspectiveCamera, target: THREE.Vector3
 
 /**
  * Interpolates between two poses. `lift` raises the camera mid-flight so long journeys arc over
- * the island instead of sliding through buildings.
+ * the city instead of sliding through buildings.
  */
 export function lerpPose(from: CameraPose, to: CameraPose, t: number, lift = 0): CameraPose {
   const arc = Math.sin(Math.PI * t) * lift
