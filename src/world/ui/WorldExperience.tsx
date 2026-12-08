@@ -215,6 +215,8 @@ export default function WorldExperience() {
       }
       if (event.key === '+' || event.key === '=') return engineRef.current?.zoom(1)
       if (event.key === '-' || event.key === '_') return engineRef.current?.zoom(-1)
+      if (event.key === 'q' || event.key === 'Q' || event.key === '[') return engineRef.current?.rotate(-1)
+      if (event.key === 'e' || event.key === 'E' || event.key === ']') return engineRef.current?.rotate(1)
       const index = event.key === '0' ? 9 : Number(event.key) - 1
       if (!event.metaKey && !event.ctrlKey && !event.altKey && index >= 0 && index < worldLocations.length) enterLocation(worldLocations[index].id)
     }
@@ -272,6 +274,7 @@ export default function WorldExperience() {
         onHover={onHover}
         onOverview={goOverview}
         onZoom={(direction) => engineRef.current?.zoom(direction)}
+        onRotate={(direction) => engineRef.current?.rotate(direction)}
         onToggleMode={() => setMode((value) => (value === '3d' ? 'map' : '3d'))}
         onDismissHint={dismissHint}
       />

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { PiArrowBendUpLeft, PiCheck, PiCompass, PiCube, PiHardHat, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
+import { PiArrowBendUpLeft, PiArrowClockwise, PiArrowCounterClockwise, PiCheck, PiCompass, PiCube, PiHardHat, PiMapTrifold, PiMinus, PiPlus, PiX } from 'react-icons/pi'
 import type { WorldPhase } from '../engine/WorldEngine'
 import type { LocationId } from '../locations'
 import { locationById, worldLocations } from '../locations'
@@ -20,6 +20,7 @@ type WorldHudProps = {
   onHover: (id: LocationId | null) => void
   onOverview: () => void
   onZoom: (direction: 1 | -1) => void
+  onRotate: (direction: 1 | -1) => void
   onToggleMode: () => void
   onDismissHint: () => void
 }
@@ -29,7 +30,7 @@ const control =
 
 /** Everything layered over the world: where you are, how to move, and where you can go. */
 export default function WorldHud(props: WorldHudProps) {
-  const { mode, phase, current, previous, visited, hint, subscribe, canToggleMode, onEnter, onHover, onOverview, onZoom, onToggleMode, onDismissHint } = props
+  const { mode, phase, current, previous, visited, hint, subscribe, canToggleMode, onEnter, onHover, onOverview, onZoom, onRotate, onToggleMode, onDismissHint } = props
   const location = locationById(current)
   const back = locationById(previous)
   const inside = phase === 'inside' || phase === 'entering'
@@ -80,14 +81,14 @@ export default function WorldHud(props: WorldHudProps) {
         <div role="note" className="absolute bottom-40 left-1/2 z-20 flex w-max max-w-[90vw] -translate-x-1/2 items-center gap-3 rounded-xl bg-black/75 px-4 py-3 text-sm text-white/80 backdrop-blur-md md:bottom-24 md:gap-4">
           {mode === '3d' ? (
             <span className="md:hidden">
-              <strong className="font-semibold text-white">Drag</strong> to move · <strong className="font-semibold text-white">pinch</strong> to zoom ·{' '}
+              <strong className="font-semibold text-white">Drag</strong> to move · <strong className="font-semibold text-white">pinch</strong> to zoom · <strong className="font-semibold text-white">two-finger drag</strong> to rotate ·{' '}
               <strong className="font-semibold text-white">tap</strong> a building
             </span>
           ) : null}
           {mode === '3d' ? (
             <span className="hidden md:inline">
               <strong className="font-semibold text-white">Drag</strong> to move · <strong className="font-semibold text-white">scroll</strong> to zoom ·{' '}
-              <strong className="font-semibold text-white">right drag</strong> to rotate · <strong className="font-semibold text-white">click</strong> a building to
+              <strong className="font-semibold text-white">right drag</strong> or <strong className="font-semibold text-white">Q / E</strong> to rotate · <strong className="font-semibold text-white">click</strong> a building to
               enter
             </span>
           ) : (
@@ -163,6 +164,12 @@ export default function WorldHud(props: WorldHudProps) {
               </button>
               <button type="button" className={control} onClick={() => onZoom(-1)} aria-label="Zoom out">
                 <PiMinus aria-hidden="true" />
+              </button>
+              <button type="button" className={control} onClick={() => onRotate(-1)} aria-label="Rotate view left" title="Rotate left (Q)">
+                <PiArrowCounterClockwise aria-hidden="true" />
+              </button>
+              <button type="button" className={control} onClick={() => onRotate(1)} aria-label="Rotate view right" title="Rotate right (E)">
+                <PiArrowClockwise aria-hidden="true" />
               </button>
             </>
           ) : null}

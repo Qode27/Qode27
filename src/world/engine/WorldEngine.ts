@@ -83,6 +83,8 @@ export class WorldEngine {
   // Smooth zoom: wheel/button input adds log-scale impulse that is spent over a few frames,
   // zooming about the ground point under the cursor.
   private zoomImpulse = 0
+  /** Pending orbit around the view centre, in radians, spent smoothly each frame. */
+  private rotateImpulse = 0
   private zoomAnchor = new THREE.Vector3()
   private ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
 
@@ -186,14 +188,15 @@ export class WorldEngine {
     this.controls.screenSpacePanning = false
     this.controls.minDistance = MIN_DISTANCE
     this.controls.maxDistance = MAX_DISTANCE
-    this.controls.minPolarAngle = 0.32
-    this.controls.maxPolarAngle = 1.2
+    // From almost straight down to just above street level, all the way around.
+    this.controls.minPolarAngle = 0.12
+    this.controls.maxPolarAngle = 1.42
     this.controls.zoomSpeed = 0.9
     this.controls.panSpeed = 0.9
     this.controls.rotateSpeed = 0.55
     this.controls.keyPanSpeed = 18
     // One finger pans, two fingers pinch and pan. Rotation stays on right-drag so pinching never spins the map.
-    this.controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN }
+    this.controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }
     this.controls.listenToKeyEvents(window)
 
     this.bindEvents(canvas)
@@ -235,6 +238,7 @@ export class WorldEngine {
     this.renderSuspended = false
     this.hovered = null
     this.zoomImpulse = 0
+    this.rotateImpulse = 0
     this.pulses.set(id, performance.now())
     this.events.onHover?.(null)
 
@@ -270,6 +274,7 @@ export class WorldEngine {
     const token = ++this.token
     this.renderSuspended = false
     this.zoomImpulse = 0
+    this.rotateImpulse = 0
     this.setPhase('exiting', id)
     await Promise.all([this.animateOpen(id, 0, 800), this.animateCamera(this.overviewPose(), 1300, 6)])
     if (token !== this.token) return
@@ -295,6 +300,12 @@ export class WorldEngine {
     if (!this.controls?.enabled) return
     this.zoomAnchor.copy(this.controls.target)
     this.zoomImpulse = THREE.MathUtils.clamp(this.zoomImpulse + (direction > 0 ? -0.42 : 0.42), -1.2, 1.2)
+  }
+
+  /** Rotate buttons and keys: orbit the view 45° around its centre. */
+  rotate(direction: 1 | -1) {
+    if (!this.controls?.enabled) return
+    this.rotateImpulse = THREE.MathUtils.clamp(this.rotateImpulse + direction * (Math.PI / 4), -Math.PI * 2, Math.PI * 2)
   }
 
   setPaused(paused: boolean) {
@@ -355,6 +366,19 @@ export class WorldEngine {
     target.z += dz
     this.camera.position.x += dx
     this.camera.position.z += dz
+  }
+
+  /** Spend part of the pending rotation, orbiting the camera around the view centre. */
+  private applyRotate(dt: number) {
+    if (Math.abs(this.rotateImpulse) < 0.0005) {
+      this.rotateImpulse = 0
+      return
+    }
+    const step = this.options.reducedMotion ? this.rotateImpulse : this.rotateImpulse * (1 - Math.exp(-dt * 7))
+    this.rotateImpulse -= step
+    const target = this.controls.target
+    const offset = this.camera.position.clone().sub(target).applyAxisAngle(new THREE.Vector3(0, 1, 0), step)
+    this.camera.position.copy(target).add(offset)
   }
 
   /** Spend part of the pending zoom impulse, zooming about the anchor point on the ground. */
@@ -534,6 +558,7 @@ export class WorldEngine {
 
     if (this.controls.enabled) {
       this.applyZoom(dt)
+      this.applyRotate(dt)
       this.controls.update()
       this.applySoftBounds(dt)
     }
